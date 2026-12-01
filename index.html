@@ -1,0 +1,497 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jyotish Remedies</title>
+<meta name="description" content="Remedies for the nine grahas, the rashis and the nakshatras — Badhaka, Maraka, Sade Sati, Rahu Kaal and more.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Noto+Serif+Devanagari:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* ======================================================================
+   Jyotish Remedies — design system
+   An editorial, manuscript-like page: ivory paper, ink, one kumkum accent.
+   Hierarchy comes from type, rules and space — not from boxes.
+   ====================================================================== */
+:root{
+  --paper:#f7f2e8; --paper-2:#efe7d7; --ink:#1d1812; --ink-2:#3f362c; --muted:#776a5a; --rule:#d8cbb4; --rule-strong:#b9a98d;
+  --accent:#9a2b1d; --good:#2f5d43; --bad:#9a2b1d;
+  --display:"Cormorant Garamond",Georgia,serif; --text:"Source Serif 4",Georgia,serif; --dev:"Noto Serif Devanagari",serif;
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:24px; --s6:32px; --s7:48px; --s8:64px; --s9:96px;
+  --wrap:1160px; --measure:68ch;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]):not([data-theme="dim"]){
+  --paper:#16130f; --paper-2:#1e1a15; --ink:#ece4d5; --ink-2:#cbbfac; --muted:#9c8f7d; --rule:#352e25; --rule-strong:#4d4335;
+  --accent:#e07a62; --good:#8fbf9f; --bad:#e07a62; color-scheme:dark; } }
+:root[data-theme="dark"]{ --paper:#16130f; --paper-2:#1e1a15; --ink:#ece4d5; --ink-2:#cbbfac; --muted:#9c8f7d; --rule:#352e25; --rule-strong:#4d4335; --accent:#e07a62; --good:#8fbf9f; --bad:#e07a62; color-scheme:dark; }
+/* Dim: the middle ground — a warm slate, softer than dark, easier on the eyes than ivory at night */
+:root[data-theme="dim"]{ --paper:#3a352e; --paper-2:#443e36; --ink:#f1ebe0; --ink-2:#ddd3c3; --muted:#b9ad9b; --rule:#544c42; --rule-strong:#6b6155; --accent:#f0a08a; --good:#a9d1b4; --bad:#f0a08a; color-scheme:dark; }
+
+*{box-sizing:border-box}
+html{scroll-padding-top:var(--s9)}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 1.0625rem/1.65 var(--text);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:hidden}
+a{color:inherit;text-decoration:underline;text-decoration-color:var(--rule-strong);text-underline-offset:3px;text-decoration-thickness:1px}
+a:hover{color:var(--accent);text-decoration-color:currentColor}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+img{max-width:100%;display:block}
+p{margin:0 0 var(--s4)} ul,ol{margin:0;padding:0}
+b,strong{font-weight:600}
+h1,h2,h3{font-family:var(--display);font-weight:500;line-height:1.08;margin:0;letter-spacing:-.005em}
+h1{font-size:clamp(2.6rem,5.2vw,4.2rem)}
+h2{font-size:clamp(1.7rem,2.6vw,2.2rem)}
+h3{font-size:1.4rem}
+.label{font:600 .72rem/1.3 var(--text);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0}
+.muted{color:var(--muted)}
+.small{font-size:.9rem}
+.dev{font-family:var(--dev);font-weight:400}
+@media (prefers-reduced-motion: reduce){ *{transition:none!important;animation:none!important} }
+
+/* ---------- salutation to the Guru, above everything ---------- */
+/* one line, turning slowly through the Sanskrit, its sound and its meaning */
+/* centred on the page in the masthead row, level with the site name; all three forms share one size, one colour, one box */
+.invocation{position:absolute;left:50%;top:calc(var(--s3) + 15px);transform:translate(-50%,-50%);width:min(620px, calc(100% - 600px));text-align:center}
+.inv-rot{display:grid;width:100%}
+.inv-rot p{grid-area:1/1;align-self:center;margin:0;opacity:0;filter:blur(6px);transition:opacity .9s ease,filter .9s ease;font:400 .85rem/1.35 var(--text);color:var(--ink-2)}
+.inv-rot p.on{opacity:1;filter:blur(0)}
+.inv-rot .inv-dev{font-family:var(--dev)}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+/* on narrow screens it takes its own line under the site name */
+@media (max-width:900px){ .invocation{position:static;transform:none;width:auto;height:auto;order:2;flex-basis:100%;padding:0 0 var(--s3)} .nav{order:3}
+  .mast.scrolled .invocation{display:none} }
+@media (max-width:560px){ .inv-rot p{font-size:.8rem} }
+@media (prefers-reduced-motion: reduce){ .inv-rot p{transition:none;filter:none} }
+@media print{ .invocation{display:none} }
+/* ---------- masthead: brand and tools above, sections on a ruled line below ---------- */
+.mast{border-bottom:1px solid var(--rule);background:var(--paper);position:sticky;top:0;z-index:20}
+.mast-in{position:relative;max-width:var(--wrap);margin:0 auto;padding:var(--s3) var(--s5) 0;display:flex;flex-wrap:wrap;align-items:center;gap:0 var(--s5)}
+.brand{display:flex;align-items:center;gap:var(--s3);text-decoration:none;color:var(--ink);padding-bottom:var(--s3)}
+.brand svg.mandala{width:26px;height:26px}
+.brand span{font:500 1.5rem/1 var(--display);letter-spacing:.01em}
+.tools{display:flex;gap:var(--s2);margin-left:auto;padding-bottom:var(--s3)}
+.tbtn{font:500 .8rem/1 var(--text);color:var(--ink-2);background:none;border:1px solid var(--rule);padding:6px 10px;cursor:pointer;min-height:32px;white-space:nowrap}
+.tbtn:hover{border-color:var(--ink-2);color:var(--ink)}
+.nav{order:3;width:100%;display:flex;flex-wrap:nowrap;gap:0 var(--s5);border-top:1px solid var(--rule);overflow-x:auto;scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+.nav a{flex:none;font-size:.875rem;color:var(--ink-2);text-decoration:none;padding:var(--s3) 0 calc(var(--s3) - 2px);border-bottom:2px solid transparent;white-space:nowrap}
+.nav a:hover{color:var(--ink)}
+.nav a[aria-current="page"]{color:var(--accent);border-bottom-color:var(--accent)}
+.nav .sep{flex:none;width:1px;background:var(--rule);margin:var(--s3) 0}
+.ndrop{flex:none;display:flex;align-items:stretch}
+.ncaret{background:none;border:0;padding:0 2px 0 6px;margin:0;cursor:pointer;color:var(--muted);display:flex;align-items:center}
+.ncaret::after{content:"";width:6px;height:6px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:translateY(-2px) rotate(45deg)}
+.ncaret:hover,.ndrop.open .ncaret{color:var(--ink)}
+.gmenu{display:none;position:fixed;z-index:30;min-width:230px;background:var(--paper);border:1px solid var(--rule);padding:var(--s2) 0}
+.ndrop.open .gmenu{display:block}
+.nav .gmenu a{display:flex;align-items:baseline;gap:var(--s3);padding:var(--s2) var(--s4);border:0;margin:0;font-size:.92rem;color:var(--ink-2)}
+.nav .gmenu a:first-child{padding-bottom:var(--s3);margin-bottom:var(--s2);border-bottom:1px solid var(--rule);color:var(--ink)}
+.nav .gmenu a:hover{background:var(--paper-2);color:var(--ink)}
+.nav .gmenu a[aria-current="page"]{color:var(--accent)}
+.gmenu .glyph{width:1.2em;text-align:center}
+.gpick{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s5);margin:calc(-1 * var(--s3)) 0 var(--s8);padding:var(--s4) 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.gpick a{display:inline-flex;align-items:baseline;gap:var(--s2);color:var(--ink);text-decoration:none;font:500 1.15rem/1.3 var(--display)}
+.gpick a:hover{color:var(--accent)}
+/* a heading over several sections */
+.parthead{margin:var(--s8) 0 var(--s2);padding-top:var(--s5);border-top:2px solid var(--ink)}
+.parthead h2{font:500 2rem/1.15 var(--display);margin:var(--s1) 0 var(--s3)}
+.parthead .muted{max-width:var(--measure);margin:0}
+.partlist{list-style:none;display:flex;flex-wrap:wrap;gap:var(--s1) var(--s5);margin:0;padding:0;counter-reset:p}
+.partlist li{counter-increment:p}
+.partlist li::before{content:counter(p) ". ";color:var(--muted);font-size:.9rem}
+.partlist a{color:var(--ink);font:500 1.15rem/1.4 var(--display);text-decoration:none;border-bottom:1px solid var(--rule-strong)}
+.partlist a:hover{color:var(--accent);border-bottom-color:var(--accent)}
+.dur{font:400 .85rem/1 var(--text);color:var(--muted);margin-left:var(--s2);white-space:nowrap}
+/* graha iconography, under its title */
+.ghead .gico{max-width:var(--measure);color:var(--ink-2);font-size:.95rem;line-height:1.55;margin:0 0 var(--s5)}
+.gico .label{display:block;margin-bottom:var(--s1)}
+/* Rahu Kaal: Wednesday */
+.wed{margin-top:var(--s5);padding:var(--s4) 0 var(--s4) var(--s5);border-left:4px solid var(--accent);max-width:var(--measure)}
+.wed .wed-day{font:500 2.6rem/1 var(--display);color:var(--accent);margin:var(--s1) 0 var(--s3)}
+.wed p:last-child{margin:0}
+/* how to fast, under Tapas */
+details.fast{margin-top:var(--s4);border-top:1px solid var(--rule);padding-top:var(--s3)}
+details.fast summary{cursor:pointer;font-weight:600;font-size:.92rem;color:var(--ink-2)}
+details.fast summary:hover{color:var(--accent)}
+details.fast dl{margin:var(--s3) 0 0}
+details.fast dl > div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.4fr);gap:var(--s4);padding:var(--s2) 0;border-top:1px solid var(--rule);font-size:.92rem}
+details.fast dt{font-weight:600}
+details.fast dd{margin:0;color:var(--ink-2)}
+@media (max-width:560px){ details.fast dl > div{grid-template-columns:1fr;gap:var(--s1)} }
+/* Papa dosha: the tapas of each graha */
+.tpick{display:flex;flex-wrap:wrap;gap:var(--s2)}
+.tpick button{display:inline-flex;align-items:baseline;gap:var(--s2);font:500 1.05rem/1.2 var(--display);color:var(--ink);background:var(--paper);border:1px solid var(--rule);padding:var(--s3) var(--s4);cursor:pointer;min-height:44px}
+.tpick button:hover,.tpick button:focus-visible{border-color:var(--h);color:var(--h)}
+.tdlg{max-width:560px;width:calc(100% - 2 * var(--s4));border:0;border-top:4px solid var(--h,var(--accent));background:var(--paper);color:var(--ink);padding:var(--s6)}
+.tdlg::backdrop{background:rgba(20,16,12,.5)}
+.tdlg h3{font:500 1.9rem/1.15 var(--display);margin:var(--s1) 0 var(--s4)}
+.tdlg ul{margin:0;padding-left:1.1em} .tdlg li{margin-bottom:var(--s2)}
+.tdlg-foot{display:flex;justify-content:space-between;align-items:center;gap:var(--s4);margin:var(--s5) 0 0;padding-top:var(--s4);border-top:1px solid var(--rule)}
+/* a mantra for the day, kept as a daily habit on its graha's page */
+.ledger li .label.dh{display:inline;margin-right:var(--s2);color:var(--accent)}
+/* go to top / go to bottom */
+.jump{position:fixed;right:var(--s5);bottom:var(--s5);z-index:25;display:flex;flex-direction:column;gap:var(--s2)}
+.jbtn{width:44px;height:44px;display:grid;place-items:center;background:var(--paper);color:var(--ink-2);border:1px solid var(--rule-strong);border-radius:50%;cursor:pointer}
+.jbtn:hover{color:var(--accent);border-color:var(--accent)}
+.jbtn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.jbtn[hidden]{display:none}
+@media (max-width:560px){ .jump{right:var(--s3);bottom:var(--s3)} }
+@media print{ .jump{display:none} }
+/* asanas: the name opens a small card */
+button.asana{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-decoration-style:dotted;text-decoration-color:var(--accent);text-underline-offset:3px}
+button.asana:hover{color:var(--accent)}
+.apop{position:fixed;z-index:40;background:var(--paper);border:1px solid var(--rule-strong);border-top:3px solid var(--accent);padding:var(--s4);box-shadow:0 8px 24px rgba(20,16,12,.18)}
+.apop[hidden]{display:none}
+.apop figure.wimg{aspect-ratio:3/2;margin-bottom:var(--s3)}
+.apop h4{font:500 1.35rem/1.2 var(--display);margin:2px 0 var(--s2)}
+.apop p:not(.label){font-size:.92rem;line-height:1.5;margin:0 0 var(--s3)}
+.caution{font-size:.9rem;color:var(--bad);margin:0 0 var(--s3)}
+/* wisdom */
+ul.wisdom{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:var(--s3) var(--s7)}
+ul.wisdom li{font:500 1.5rem/1.25 var(--display)}
+/* the banner version of the remedy groups (?banners) */
+.ledger > div.hasban{position:relative}
+.gban{margin:0 0 var(--s4)}
+.gban figure.wimg{height:180px;border-radius:0}
+.gban figure.wimg img{object-position:center 35%}
+.ledger > div.hasban > dt{position:absolute;left:0;right:0;top:var(--s6);height:180px;margin:0;padding:var(--s5);display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;background:rgba(20,16,12,.52);color:#f7f2e8}
+.ledger > div.hasban:first-child > dt{top:0}
+.ledger > div.hasban > dt h3{color:#fff}
+.ledger > div.hasban > dt h3{font-size:1.75rem}
+.ledger dd .bsub{margin:0 0 var(--s4);color:var(--muted);font-size:.95rem;line-height:1.5;max-width:var(--measure)}
+@media (max-width:560px){ .gban figure.wimg,.ledger > div.hasban > dt{height:160px} }
+.skip{position:absolute;left:var(--s4);top:-100px;background:var(--ink);color:var(--paper);padding:var(--s2) var(--s4);z-index:50;text-decoration:none}
+.skip:focus{top:var(--s2)}
+#navt{position:absolute;opacity:0;pointer-events:none} .burger{display:none}
+@media (max-width:900px){
+  .mast-in{padding-bottom:0}
+  .burger{display:inline-flex;align-items:center}
+  .nav{display:none;flex-direction:column;padding:var(--s2) 0 var(--s4)}
+  .nav a{padding:var(--s3) 0;font-size:1rem;border-bottom:1px solid var(--rule);margin:0}
+  .nav .sep{display:none}
+  #navt:checked ~ .nav{display:flex}
+  .ndrop{display:block} .ncaret{display:none}
+  .gmenu{display:grid;grid-template-columns:1fr 1fr;position:static;min-width:0;border:0;padding:0 0 0 var(--s4);background:none}
+  .nav .gmenu a{padding:var(--s3) 0;font-size:.95rem;border-bottom:1px solid var(--rule)}
+  .nav .gmenu a:first-child{grid-column:1 / -1;margin:0;padding:var(--s3) 0}
+}
+@media (max-width:480px){ .mast-in{flex-wrap:wrap} .brand span{font-size:1.2rem} .brand svg.mandala{width:22px;height:22px} .tools{gap:var(--s1)} .tbtn{padding:6px 8px} #theme{display:none} #navt:checked ~ .tools #theme{display:inline-flex} }
+
+/* ---------- page frame ---------- */
+main{max-width:var(--wrap);margin:0 auto;padding:var(--s7) var(--s5) var(--s9)}
+.ph{padding-bottom:var(--s6);border-bottom:1px solid var(--rule);margin-bottom:var(--s7)}
+.ph .label{margin-bottom:var(--s3)}
+.ph h1{margin-bottom:var(--s4)}
+.ph .lede{font-size:1.2rem;line-height:1.55;color:var(--ink-2);max-width:var(--measure);margin:0}
+
+/* editorial section: heading column + content column */
+.sec{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);gap:var(--s5) var(--s7);padding:var(--s7) 0;border-top:1px solid var(--rule)}
+.ph + .sec{border-top:0;padding-top:0}
+.ghead + .sec{border-top:0}
+.sec > header h2{margin-bottom:var(--s3)}
+.sec > header p{color:var(--muted);font-size:.95rem;margin:0}
+.sec > .body{min-width:0}
+@media (max-width:860px){ .sec{grid-template-columns:1fr;gap:var(--s4);padding:var(--s6) 0} }
+
+/* ---------- home ---------- */
+.hero{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:var(--s8);align-items:center;padding:var(--s5) 0 var(--s8);border-bottom:1px solid var(--rule)}
+.hero h1 em{font-style:italic;color:var(--accent)}
+.hero .lede{font-size:1.22rem;line-height:1.55;color:var(--ink-2);max-width:56ch;margin:var(--s5) 0 var(--s6)}
+.hero-links{display:flex;flex-wrap:wrap;gap:var(--s5);font-size:1rem}
+.hero-links a{font-weight:600;text-decoration-color:var(--accent)}
+.hero figure{margin:0}
+.hero figcaption{margin-top:var(--s3)}
+@media (max-width:860px){ .hero{grid-template-columns:1fr;gap:var(--s6)} .hero figure{max-width:340px} }
+svg.mandala{width:100%;height:auto}
+svg.mandala a{text-decoration:none}
+svg.mandala .cell:hover circle{fill-opacity:.12}
+svg.mandala text.g{font-family:var(--display)}
+svg.mandala text.n{font:500 13px var(--text);fill:var(--ink-2)}
+svg.mandala text.d{font:600 8.5px var(--text);fill:var(--muted);letter-spacing:.12em}
+
+.today{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);gap:var(--s5) var(--s7);padding:var(--s7) 0;border-bottom:1px solid var(--rule)}
+@media (max-width:860px){ .today{grid-template-columns:1fr;gap:var(--s3)} }
+.today h2 a{text-decoration:none}
+.contents{padding-top:var(--s7)}
+.contents ol{list-style:none;columns:2 360px;column-gap:var(--s8);counter-reset:c}
+.contents li{break-inside:avoid;counter-increment:c;padding:var(--s4) 0;border-top:1px solid var(--rule);display:grid;grid-template-columns:2.4em 1fr;gap:0 var(--s3)}
+.contents li::before{content:counter(c, decimal-leading-zero);font:500 1.05rem/1.9 var(--display);color:var(--muted)}
+.contents a{font:500 1.45rem/1.2 var(--display);text-decoration:none}
+.contents a:hover{color:var(--accent)}
+.contents p{grid-column:2;margin:var(--s1) 0 0;color:var(--muted);font-size:.95rem}
+
+/* ---------- shloka ---------- */
+.verse{margin:0;padding:0 0 0 var(--s5);border-left:2px solid var(--h,var(--accent))}
+.verse .label{margin-bottom:var(--s2)}
+.sk{margin:0}
+.sk .dvn{display:block;font-family:var(--dev);font-size:1.28rem;line-height:1.85;color:var(--ink)}
+.sk .rom{display:block;font-style:italic;color:var(--ink-2);margin-top:var(--s1)}
+.verse .mean{margin:var(--s3) 0 0;color:var(--muted);font-size:.98rem}
+.verse + .verse{margin-top:var(--s5)}
+.dvn.inl{font-family:var(--dev);font-style:normal;color:var(--muted);margin-left:.35em}
+:root[data-script="roman"] .dvn{display:none}
+:root[data-script="deva"] .sk .rom{display:none}
+
+/* ---------- graha index ---------- */
+.grahas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s7) var(--s6)}
+@media (max-width:900px){ .grahas{grid-template-columns:repeat(2,minmax(0,1fr))} }
+@media (max-width:520px){ .grahas{grid-template-columns:1fr} }
+.gitem{text-decoration:none;color:var(--ink);display:block}
+.gitem figure{aspect-ratio:4/5}
+.gitem h3{margin-top:var(--s4);display:flex;align-items:baseline;gap:var(--s3)}
+.gitem h3 .dev{font-size:1.05rem;color:var(--muted)}
+.gitem .t{font-style:italic;color:var(--ink-2);margin:var(--s1) 0 var(--s3)}
+.gitem:hover h3{color:var(--accent)}
+.mini{display:grid;grid-template-columns:auto 1fr;gap:2px var(--s4);font-size:.88rem;margin:0}
+.mini dt{color:var(--muted)} .mini dd{margin:0}
+.glyph{display:inline-block;color:var(--h);font-family:var(--display);font-size:1.1em;line-height:1}
+
+/* ---------- photos (Wikipedia) ---------- */
+figure.wimg{margin:0;position:relative;overflow:hidden;background:var(--paper-2);border-radius:2px}
+figure.wimg img{width:100%;height:100%;object-fit:cover;object-position:center 22%;transition:opacity .4s}
+figure.wimg .ph{position:absolute;inset:0;display:grid;place-items:center;font:500 2rem var(--display);color:var(--rule-strong)}
+figure.wimg figcaption{position:absolute;right:0;bottom:0;font-size:.66rem;opacity:0;transition:opacity .2s}
+figure.wimg:hover figcaption{opacity:1}
+figure.wimg figcaption a{display:block;background:rgba(20,16,12,.7);color:#f4ede0;padding:2px 6px;text-decoration:none}
+
+/* ---------- graha page ---------- */
+/* the symbols stay centred whatever the length of the names on either side */
+.gpager{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:var(--s4);font-size:.9rem;padding-bottom:var(--s5);color:var(--muted)}
+.gpager > a:first-child{justify-self:start} .gpager > a:last-child{justify-self:end}
+.gpager > a{padding:var(--s2) 0}
+@media (max-width:640px){ .gpick a{padding:var(--s2) 0} }
+.gpager a{text-decoration:none} .gpager a:hover{color:var(--accent)}
+.gpager .dots{display:flex;gap:var(--s3)}
+.gpager .dots a{color:var(--muted);font-family:var(--display);font-size:1.2rem;line-height:1;padding:2px}
+.gpager .dots a[aria-current="page"]{color:var(--accent)}
+@media (max-width:640px){ .gpager .dots{display:none} }
+.ghead{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:var(--s7);align-items:end;padding-bottom:var(--s7);border-bottom:1px solid var(--rule)}
+.ghead figure{aspect-ratio:3/4}
+.ghead h1{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 var(--s4)}
+.ghead h1 .dev{font-size:.55em;color:var(--muted)}
+.ghead .t{font:italic 500 1.5rem/1.3 var(--display);color:var(--ink-2);margin:var(--s3) 0 var(--s6)}
+@media (max-width:760px){ .ghead{grid-template-columns:1fr;gap:var(--s5)} .ghead > div:first-child{order:2} .ghead figure{aspect-ratio:4/3;max-height:300px} .ghead .t{margin-bottom:var(--s5)} }
+.facts{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:0 var(--s5);margin:0}
+.facts div{padding:var(--s3) 0;border-top:1px solid var(--rule)}
+.facts dt{font:600 .68rem/1.3 var(--text);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.facts dd{margin:2px 0 0;font-size:.98rem}
+.energy{display:grid;grid-template-columns:1fr 1fr;gap:var(--s7)}
+.energy p{margin:var(--s2) 0 0;font-size:1.05rem}
+.energy .ok .label{color:var(--good)} .energy .ko .label{color:var(--bad)}
+@media (max-width:700px){ .energy{grid-template-columns:1fr;gap:var(--s5)} }
+.deities{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--s5)}
+.deities figure.wimg{aspect-ratio:3/4}
+.deities .label{margin-top:var(--s3)}
+.deities .name{font:500 1.2rem/1.25 var(--display);margin:2px 0 0}
+@media (max-width:900px){ .deities{grid-template-columns:repeat(3,minmax(0,1fr))} }
+@media (max-width:520px){ .deities{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s4)} }
+.tree{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,5fr);gap:var(--s6);align-items:start}
+.tree figure{aspect-ratio:4/3}
+.tree p.big{font:500 1.6rem/1.2 var(--display);margin:var(--s2) 0 var(--s5)}
+@media (max-width:640px){ .tree{grid-template-columns:1fr} }
+
+/* remedies as a ledger */
+.ledger{margin:0}
+.ledger > div{padding:var(--s6) 0 var(--s5);border-top:1px solid var(--rule)}
+.ledger > div:first-child{border-top:0;padding-top:0}
+.ledger dt{display:flex;flex-wrap:wrap;align-items:baseline;gap:var(--s1) var(--s4);margin-bottom:var(--s4)}
+.ledger dt h3{font-size:1.45rem}
+.ledger dt p{margin:0;color:var(--muted);font-size:.9rem;line-height:1.45;flex:1 1 30ch}
+.ledger dd{margin:0}
+.ledger ul:has(> li:nth-child(5)){columns:2 300px;column-gap:var(--s7)}
+.ledger li{break-inside:avoid}
+.ledger ul{list-style:none}
+.ledger li{padding-left:1.1em;position:relative;margin:0 0 var(--s2)}
+.ledger li::before{content:"";position:absolute;left:0;top:.72em;width:.45em;height:1px;background:var(--ink-2)}
+.ledger li.rec{padding-left:0;margin-bottom:var(--s3)} .ledger li.rec::before{display:none}
+.ledger .warn dt h3{color:var(--bad)}
+
+.note{margin-top:var(--s5);padding-top:var(--s4);border-top:1px solid var(--rule);font-size:.95rem;color:var(--ink-2)}
+
+/* recordings */
+.rec-a{display:grid;grid-template-columns:96px 1fr;gap:var(--s3);align-items:center;text-decoration:none;color:var(--ink);padding:var(--s1) 0}
+.rec-a img,.rec-a .rec-ph{width:96px;aspect-ratio:16/9;object-fit:cover;background:var(--paper-2);border-radius:2px}
+.rec-a b{display:block;font-weight:600;font-size:.95rem;line-height:1.3;color:var(--ink)}
+.rec-a span{color:var(--muted);font-size:.85rem}
+.rec-a:hover b{color:var(--accent)} .rec-a:focus-visible{outline-offset:2px}
+.recs{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:var(--s3) var(--s5)}
+
+/* divine quality, energy scale, ladder */
+.ghead .divine{margin:calc(-1 * var(--s4)) 0 var(--s6);font:400 1.05rem/1.5 var(--text);max-width:44ch}
+.ghead .gico + .divine{margin-top:0}
+.ghead .divine .label{display:block;margin-bottom:var(--s1)}
+.ghead .divine b{font:600 1.3rem/1 var(--display);color:var(--h-ink,var(--ink))}
+.ghead .divine i{color:var(--muted)}
+.scale{--x:#b3261e;--l:#7a2836;--o:#6f7a24;--b:#2e8b3e;--e:#7a2836;list-style:none;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:0 3px;margin:0 0 var(--s7)}
+.sub{font:500 1.45rem/1.2 var(--display);margin:var(--s7) 0 var(--s4)}
+.sub small{display:block;font:400 .9rem/1.45 var(--text);color:var(--muted);margin-top:var(--s1)}
+.scale li{border-top:6px solid var(--c);padding:var(--s3) var(--s3) 0 0}
+.scale li p{margin:0;font-size:.92rem;line-height:1.45}
+.scale li .label{margin-bottom:var(--s1)}
+.scale .t-x{--c:var(--x)} .scale .t-l{--c:var(--l)} .scale .t-o{--c:var(--o)} .scale .t-b{--c:var(--b)} .scale .t-e{--c:var(--e)}
+.scale .t-b p:last-child{font-weight:600}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .scale{--x:#e8705f;--l:#c46b78;--o:#b4bf63;--b:#6fcf7f;--e:#c46b78} }
+:root[data-theme="dark"] .scale{--x:#e8705f;--l:#c46b78;--o:#b4bf63;--b:#6fcf7f;--e:#c46b78}
+@media (max-width:760px){ .scale{grid-template-columns:1fr;gap:var(--s3)} .scale li{border-top:0;border-left:5px solid var(--c);padding:0 0 0 var(--s3)} }
+.climb{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:var(--s7)}
+.climb .label{margin-bottom:var(--s3)}
+.climb > div > p:not(.label){margin:0 0 var(--s5)}
+.ladder{list-style:none;counter-reset:step;display:flex;flex-direction:column-reverse;margin:0}
+.ladder li{counter-increment:step;display:grid;grid-template-columns:2rem 1fr;align-items:baseline;padding:var(--s2) 0 var(--s2) var(--s3);border-left:4px solid color-mix(in oklab, #2e8b3e var(--p), #b3261e);font-size:.98rem}
+.ladder li::before{content:counter(step);font:500 .8rem/1 var(--text);color:var(--muted)}
+.ladder li:last-child{font-weight:600}
+.guide{list-style:none;margin:0 0 var(--s5)}
+.guide li{font:italic 400 1.15rem/1.45 var(--display);padding:var(--s2) 0;border-top:1px solid var(--rule)}
+.guide li:first-child{border-top:0;padding-top:0}
+@media (max-width:760px){ .climb{grid-template-columns:1fr;gap:var(--s6)} }
+
+/* chanting, homa and music */
+.hgroup{padding:var(--s6) 0 var(--s5);border-top:1px solid var(--rule)}
+.before + .hgroup{border-top:0;padding-top:var(--s2)}
+.hgroup header{display:flex;flex-wrap:wrap;align-items:baseline;gap:var(--s1) var(--s4);margin-bottom:var(--s4)}
+.hgroup header .num{font:500 1.45rem/1 var(--display);color:var(--muted)}
+.hgroup header .num:empty{display:none}
+.hgroup header h3{font-size:1.45rem}
+.hgroup header p{margin:0;color:var(--muted);font-size:.9rem;flex:1 1 30ch}
+.hgroup .homa{list-style:none;margin:0}
+.hgroup .homa li{font:500 1.25rem/1.35 var(--display);margin-bottom:var(--s2)}
+
+
+/* the guideline above every mantra */
+.before{font-size:.9rem;line-height:1.55;color:var(--muted);margin:0 0 var(--s5);max-width:var(--measure)}
+.before .label{display:inline;color:var(--ink-2);margin-right:var(--s2)}
+.ledger dd .before{margin-bottom:var(--s4)}
+.ledger li a:not(.rec-a),.list-rules a:not(.rec-a){text-decoration-color:var(--accent)}
+
+/* deities: each one opens its detail */
+.dbtn{display:block;width:100%;text-align:left;background:none;border:0;padding:0;color:inherit;font:inherit;cursor:pointer}
+.dbtn .label{display:block;margin-top:var(--s3)}
+.dbtn .name{display:block;font:500 1.2rem/1.25 var(--display);margin:2px 0 0;border-bottom:1px solid transparent;width:fit-content}
+.dbtn:hover .name,.dbtn:focus-visible .name{border-bottom-color:currentColor}
+.dbtn[aria-expanded="true"] .name{color:var(--accent);border-bottom-color:var(--accent)}
+.dbtn:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.dpanel{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:var(--s6);margin-top:var(--s6);padding-top:var(--s6);border-top:2px solid var(--h,var(--accent))}
+.dpanel[hidden]{display:none}
+.dp-fig figure.wimg{aspect-ratio:3/4;position:sticky;top:120px}
+.dp-body h3{font:500 1.9rem/1.15 var(--display);margin:var(--s1) 0 var(--s4)}
+.dp-body > .label{margin:var(--s5) 0 var(--s2)}
+.dp-body > p:not(.label){max-width:var(--measure)}
+.dp-body .verse{margin:var(--s4) 0}
+.dclose{background:none;border:1px solid var(--rule-strong);color:var(--ink);font:inherit;font-size:.9rem;padding:var(--s2) var(--s4);cursor:pointer;margin-top:var(--s5)}
+.dclose:hover{border-color:var(--ink)}
+@media (max-width:760px){ .dpanel{grid-template-columns:1fr} .dp-fig{max-width:280px} .dp-fig figure.wimg{position:static} }
+
+/* Badhaka finder */
+.bfind{max-width:760px}
+.seg{border:0;padding:0;margin:0 0 var(--s6);display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2) var(--s5)}
+.seg legend{float:left;margin-right:var(--s4)}
+.seg label{display:inline-flex;align-items:center;gap:var(--s2);cursor:pointer;font:500 1.25rem/1.2 var(--display);padding-bottom:2px;border-bottom:2px solid transparent}
+.seg input{accent-color:var(--accent)}
+.seg label:has(input:checked){border-bottom-color:var(--accent)}
+.bsteps{list-style:none;margin:0}
+.bsteps > li{display:grid;grid-template-columns:2.5rem 1fr;gap:var(--s4);padding:var(--s5) 0;border-top:1px solid var(--rule)}
+.bsteps .n{font:500 1.8rem/1 var(--display);color:var(--accent)}
+.bsteps .form{margin:0}
+.bsteps p{margin:0 0 var(--s3)}
+.bsteps .answer:first-child{margin-top:0;padding-top:var(--s3)}
+
+.daynum{font:500 1.6rem/1 var(--display);color:var(--muted)}
+/* qualities, grouped */
+/* groups of different lengths flow into two balanced columns */
+.qgroups{columns:2 280px;column-gap:var(--s7)}
+.qgroups > div{break-inside:avoid;display:inline-block;width:100%;margin-bottom:var(--s6)}
+.qgroups .label{margin-bottom:var(--s2)}
+.qgroups dl{margin:0}
+.qgroups dl div{display:flex;justify-content:space-between;gap:var(--s4);padding:var(--s2) 0;border-bottom:1px solid var(--rule);font-size:.95rem}
+.qgroups dt{color:var(--muted)} .qgroups dd{margin:0;text-align:right}
+
+dl.quality{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 var(--s6);margin:0}
+dl.quality div{display:flex;justify-content:space-between;gap:var(--s4);padding:var(--s2) 0;border-bottom:1px solid var(--rule);font-size:.95rem}
+dl.quality dt{color:var(--muted)} dl.quality dd{margin:0;text-align:right}
+@media (max-width:900px){ dl.quality{grid-template-columns:repeat(2,minmax(0,1fr))} }
+@media (max-width:560px){ dl.quality{grid-template-columns:1fr} }
+
+/* ---------- tables ---------- */
+.table{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;width:100%;font-size:.95rem}
+th,td{text-align:left;vertical-align:top;padding:var(--s3) var(--s4) var(--s3) 0;border-bottom:1px solid var(--rule)}
+thead th{font:600 .7rem/1.3 var(--text);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--rule-strong)}
+td.num{color:var(--muted);font-family:var(--display);font-size:1.1rem;width:2.2em}
+td .dev{color:var(--muted);margin-left:.35em}
+tbody th{font-weight:600}
+@media (max-width:640px){ table.cards thead{display:none} table.cards tr{display:block;padding:var(--s4) 0;border-bottom:1px solid var(--rule)} table.cards td{display:block;border:0;padding:2px 0} table.cards td[data-l]::before{content:attr(data-l) " — ";color:var(--muted);font-size:.85rem} }
+
+/* ---------- forms & answers ---------- */
+.form{display:flex;flex-wrap:wrap;gap:var(--s4) var(--s6);margin:var(--s3) 0}
+.form label{display:flex;flex-direction:column;gap:var(--s1)}
+select{font:inherit;font-size:1rem;color:var(--ink);background:transparent;border:0;border-bottom:1px solid var(--ink-2);padding:var(--s2) 1.6em var(--s2) 0;min-width:220px;min-height:40px;appearance:none;cursor:pointer;
+  background-image:linear-gradient(45deg,transparent 50%,var(--ink-2) 50%),linear-gradient(135deg,var(--ink-2) 50%,transparent 50%);background-position:calc(100% - 10px) 55%,calc(100% - 5px) 55%;background-size:5px 5px,5px 5px;background-repeat:no-repeat}
+select:hover{border-bottom-color:var(--accent)}
+.answer{margin-top:var(--s5);padding-top:var(--s4);border-top:2px solid var(--h,var(--accent))}
+.answer .mantra{font:500 1.9rem/1.2 var(--display);color:var(--ink);margin:var(--s2) 0 0}
+.answer .dev{font-size:1.3rem;color:var(--ink-2);margin:var(--s1) 0 0}
+.answer p{margin:var(--s2) 0 0}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:var(--s7)}
+@media (max-width:760px){ .pair{grid-template-columns:1fr;gap:var(--s6)} }
+.steps{list-style:none;counter-reset:s;margin:0 0 var(--s5)}
+.steps li{counter-increment:s;display:grid;grid-template-columns:2em 1fr;padding:var(--s2) 0}
+.steps li::before{content:counter(s);font:500 1.3rem/1.2 var(--display);color:var(--accent)}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s6)}
+.three h3{margin-bottom:var(--s2)}
+.three p{margin:0}
+@media (max-width:760px){ .three{grid-template-columns:1fr;gap:var(--s4)} }
+.list-rules{list-style:none}
+.list-rules > li{padding:var(--s5) 0;border-top:1px solid var(--rule)}
+.list-rules > li:first-child{border-top:0;padding-top:0}
+.list-rules h3{margin-bottom:var(--s2)}
+.list-rules p:last-child{margin-bottom:0}
+.lord{white-space:nowrap}
+.pm{display:grid;grid-template-columns:5.5rem minmax(0,1fr);gap:var(--s5);padding:var(--s5) 0;border-top:1px solid var(--rule)}
+.pm:first-child{border-top:0;padding-top:0}
+.pm .n{font:500 3.2rem/1 var(--display);color:var(--accent)}
+.pm .n small{display:block;font:600 .62rem/1.4 var(--text);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.pm .n.plain{color:var(--muted);font-size:2.2rem}
+.pm h3{margin-bottom:var(--s3)}
+.pm .for{margin:var(--s3) 0 0}
+.callout{font:italic 500 1.35rem/1.45 var(--display);color:var(--ink-2);max-width:60ch;margin:0}
+footer{max-width:var(--wrap);margin:0 auto;padding:var(--s6) var(--s5) var(--s7);border-top:1px solid var(--rule);color:var(--muted);font-size:.85rem}
+@media (max-width:560px){ main{padding:var(--s6) var(--s4) var(--s8)} .mast-in{padding:var(--s3) var(--s4)} }
+@media print{ .mast,footer,.gpager{display:none} body{background:#fff} }
+</style>
+</head>
+<body>
+<a class="skip" href="#view">Skip to content</a>
+<header class="mast">
+  <div class="mast-in">
+    <a class="brand" href="#home" aria-label="Jyotish Remedies — home"><span id="logo" aria-hidden="true"></span><span>Jyotish Remedies</span></a>
+    <div class="invocation" title="Dakshinamurti Stotram, verse 5">
+      <p class="sr-only">मायाशक्तिविलासकल्पितमहाव्यामोहसंहारिणे तस्मै श्रीगुरुमूर्तये नम इदं श्रीदक्षिणामूर्तये — To Him who destroys the great delusion conjured by the play of Maya's power: to the Guru in form, to Sri Dakshinamurti, this salutation. Dakshinamurti Stotram, verse 5.</p>
+      <div class="inv-rot" aria-hidden="true">
+        <p class="inv-dev on" lang="sa">मायाशक्तिविलासकल्पितमहाव्यामोहसंहारिणे तस्मै श्रीगुरुमूर्तये नम इदं श्रीदक्षिणामूर्तये ॥</p>
+        <p class="inv-rom">Maya-shakti-vilasa-kalpita-maha-vyamoha-samharine, tasmai Shri Guru-murtaye nama idam Shri Dakshinamurtaye</p>
+        <p class="inv-mean" lang="en">Salutations to Sri Dakshinamurti, the Guru, destroyer of Maya's great delusion.</p>
+      </div>
+    </div>
+    <input type="checkbox" id="navt" aria-label="Show menu">
+    <div class="tools">
+      <label for="navt" class="tbtn burger">Menu</label>
+      <button class="tbtn" id="scriptbtn" title="Show shlokas in Devanagari, Roman, or both">अ / A</button>
+      <button class="tbtn" id="theme" aria-label="Switch between light and dark">Theme</button>
+    </div>
+    <nav class="nav" id="nav" aria-label="Sections"></nav>
+  </div>
+</header>
+<main id="view" tabindex="-1"></main>
+<div class="jump" aria-label="Page navigation">
+  <button type="button" id="jump-top" class="jbtn" aria-label="Go to top" title="Go to top" hidden><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  <button type="button" id="jump-bottom" class="jbtn" aria-label="Go to bottom" title="Go to bottom" hidden><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+</div>
+<footer>Jyotish Remedies — for study and personal practice. Photographs from Wikipedia and Wikimedia Commons; recordings open on YouTube.</footer>
+<script src="data.js"></script>
+<script src="remedies.js"></script>
+<script src="profiles.js"></script>
+<script src="deities.js"></script>
+<script src="app.js"></script>
+<script src="translit.js"></script>
+</body>
+</html>

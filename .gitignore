@@ -1,0 +1,7 @@
+# old copies of earlier versions — not part of the site
+_prev/
+# editor and tool settings
+.claude/
+.vscode/
+Thumbs.db
+.DS_Store
