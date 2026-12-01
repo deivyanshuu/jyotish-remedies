@@ -318,10 +318,13 @@ function ketuGanesha(){
 function renderKetu(){ const s = $("#kg-sign"), o = $("#kgres"); if (!s || !o) return; store.set("ketu", s.value); o.innerHTML = s.value===""?"":ganeshaAnswer(+s.value, `Ketu in ${SIGNS[+s.value]}, rashi ${+s.value+1}`, G.ketu.hue); }
 
 /* ---------------- Rashis ---------------- */
+/* the river of each rashi: when Jupiter enters the sign, its river is the place to worship the ancestors and the twelve Adityas */
+const RIVER = ["Ganga","Narmada (Reva)","Saraswati","Yamuna","Godavari","Krishna","Kaveri","Bhima","Brahmaputra (Pushkara Vahini)","Tungabhadra","Sindhu","Pranita"];
 V.rashis = () => { setTitle("Rashis");
   return pagehead("Rashi","The twelve rashis","Rashis are the environment — the Sun's field. To remedy the environment of a life area, go to the Sun; planting or caring for the sign's tree is a remedy too.") +
-  `<div class="table"><table class="cards"><thead><tr><th></th><th>Rashi</th><th>Lord</th><th>Element</th><th>Quality</th><th>Humour</th><th>Body</th><th>Tree</th></tr></thead><tbody>
-  ${SIGNS.map((s,i)=>{ const r = RASHIS[i]; return `<tr><td class="num">${i+1}</td><td><b>${s}</b><span class="dev">${SIGNS_DEV[i]}</span><br><span class="muted small">${SIGNS_HI[i]}</span></td><td data-l="Lord">${SIGN_LORDS[i].map(lord).join("<br>")}</td><td data-l="Element">${r.el}</td><td data-l="Quality">${r.q}</td><td data-l="Humour">${r.hum}</td><td data-l="Body">${r.body}</td><td data-l="Tree">${esc(r.tree)}</td></tr>`; }).join("")}
+  `<p class="callout" style="margin-bottom:var(--s6)">Each rashi has its river. When Jupiter moves into a sign, that sign's river becomes the place for worship of the ancestors and the twelve Adityas.</p>
+  <div class="table"><table class="cards"><thead><tr><th></th><th>Rashi</th><th>Lord</th><th>Element</th><th>Quality</th><th>Humour</th><th>Body</th><th>Tree</th><th>River</th></tr></thead><tbody>
+  ${SIGNS.map((s,i)=>{ const r = RASHIS[i]; return `<tr><td class="num">${i+1}</td><td><b>${s}</b><span class="dev">${SIGNS_DEV[i]}</span><br><span class="muted small">${SIGNS_HI[i]}</span></td><td data-l="Lord">${SIGN_LORDS[i].map(lord).join("<br>")}</td><td data-l="Element">${r.el}</td><td data-l="Quality">${r.q}</td><td data-l="Humour">${r.hum}</td><td data-l="Body">${r.body}</td><td data-l="Tree">${esc(r.tree)}</td><td data-l="River">${esc(RIVER[i])}</td></tr>`; }).join("")}
   </tbody></table></div>`; };
 
 /* ---------------- Nakshatras ---------------- */
