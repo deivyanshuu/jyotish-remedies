@@ -132,7 +132,7 @@ const CONTENTS = [
  ["maraka","Maraka","The lords of the 2nd and 7th, and Tryambakam on the day of the strongest."],
  ["sadesati","Sade Sati","Shani's seven and a half years — Hanuman Chalisa, Rudra Puja, the figure of eight."],
  ["rahukaal","Rahu Kaal","What happens in Rahu's daily window, and the remedy — his Navagraha Stotram shloka."],
- ["special","Special remedies","Shani through the 8th, Marana Karaka Sthana, Neecha Bhanga, Gandanta, Sarpa dosha, sleep and anxiety, and Papa dosha."],
+ ["special","Special remedies","Shani through the 8th, Marana Karaka Sthana, Neecha Bhanga, Lupta graha, Gandanta, Sarpa dosha, sleep and anxiety, and Papa dosha."],
  ["mantras","Mantras","Prasiddha mantras for the 6th, 8th and 12th houses, and the mantras for the day, from waking to sleep."],
  ["ishta","Ishta Devata","The deity you first run to in trouble — how it is decided, and the devata for each graha or combination, with its stotram."]];
 
@@ -445,6 +445,18 @@ V.special = () => { setTitle("Special remedies");
     <li><h3>A Bhanga graha</h3><p>A Bhanga graha in a kendra from the Lagna revives the debilitated graha. If the Bhanga graha is in a kendra from the Moon, chanting its mantra is needed to revive the debilitated graha. The Bhanga grahas are:</p>
       <ol class="steps"><li>The lord of the sign of debilitation.</li><li>The graha that is exalted in the sign of debilitation.</li><li>The lord of the debilitated graha's sign of exaltation.</li></ol></li>
     <li><h3>Parivartana</h3><p>A graha that is debilitated, cursed or in MKS, and in exchange with a graha in a kendra or trikona, can be saved by chanting the mantras of the helping graha.</p></li></ul>`, "neecha") +
+  sec("Lupta graha", "A graha lost in the rays of the Sun — combust.", `<div class="pair">
+      <div><p class="label" style="margin-bottom:var(--s2)">First opinion</p><ol class="steps">
+        <li><span><b>The graha is behind the Sun:</b> worship the tree associated with the graha.</span></li>
+        <li><span><b>The graha is in front of the Sun:</b> worship at, or bathe in, the river associated with the graha.</span></li></ol></div>
+      <div><p class="label" style="margin-bottom:var(--s2)">Another opinion</p><ol class="steps">
+        <li><span><b>The graha is going into Lupta:</b> pray to its tree.</span></li>
+        <li><span><b>The graha is coming out of Lupta:</b> bathe in its river.</span></li></ol></div></div>
+    <h3 style="margin:var(--s6) 0 var(--s2)">The tree and the river of each graha</h3>
+    <p class="muted" style="max-width:var(--measure);margin:0 0 var(--s4)">The tree is the graha's samidh, used in its homa. Its rivers are the Pushkaram rivers of the rashis it rules — see <a href="#rashis">Rashis</a>.</p>
+    <div class="table"><table class="cards"><thead><tr><th>Graha</th><th>Tree or plant</th><th>River</th></tr></thead><tbody>
+    ${GRAHAS.map(g => { const rv = SIGN_LORDS.map((ls, i) => ls.includes(g.id) ? `${RIVER[i]} <span class="muted small">(${SIGNS[i]})</span>` : "").filter(Boolean);
+      return `<tr><td>${lord(g.id)}</td><td data-l="Tree or plant">${esc(g.samidh)}</td><td data-l="River">${rv.join("<br>")}</td></tr>`; }).join("")}</tbody></table></div>`, "lupta") +
   sec("Gandanta", "A graha in Gandanta, running its Mahadasha.", `<p class="callout">Get a Shaligram from Nepal and worship it every day.</p><p class="muted" style="margin-top:var(--s3)">The Shaligram is Vishnu himself in stone, from the Gandaki river.</p>`, "gandanta") +
   sec("Sarpa dosha", "", `<div class="pair"><div><p>A small Shivalinga of silver — about half the size of your thumb — with a snake's hood over it.</p><p>Every day, pour water mixed with milk over it, and chant Om Namah Shivaya 108 times.</p></div><div>${BEFORE}${verse("Om Namaḥ Śivāya","Om, salutations to Shiva.","","The mantra")}</div></div>
     <p style="margin-top:var(--s5)">A Sarpa Suktam Homa also helps.</p><div class="recs">${rec({yt:"zPGZ3SkC8nY", title:"Sarpa Suktam Homa", by:"Vaidic Dharma Sansthan · VDS"})}</div>`, "sarpa") +
