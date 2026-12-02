@@ -78,7 +78,7 @@ SHIVANANDA.dur = "32 min"; SHIVANANDA2.dur = "31 min";
 const SHIV_TANDAV = y("QvUF4LkmwKo","Shiva Tandava Stotram","Pt. Hari Nath");
 const MAHISHA = y("XKx4M9W8oSs","Mahishasura Mardini","Anandmurti Gurumaa");
 const SHYAMALA = y("DO-L_iIV4F0","Shyamala Dandakam","Partha Sarathy"); SHYAMALA.start = 89;
-const MADHURA = y("XE1ANx0go6E","Madhurashtakam","M. S. Subbulakshmi"); MADHURA.start = 4;
+const MADHURA = y("XE1ANx0go6E","Madhurashtakam","M. S. Subbulakshmi"); MADHURA.start = 5;
 const VSN = y("ATflA6WOy0I","Vishnu Sahasranama","M. S. Subbulakshmi");
 const DURGA_SUKTAM = y("MN1o8b999mk","Durga Suktam","The Ghanapati");
 const HANUMAN_BHAJAN = y("WJUkIMrJGVM","Balwana Veer Hanumana","Art of Living");
@@ -137,7 +137,7 @@ window.HYMNS = {
   vedic:[y("hQnzjIO7KJQ","Svadushamsadah pitarah","The Ghanapati"),y("y9G3sg4USR0","Aa ma vajasya","The Ghanapati"),y("4AWB0mMZ80w","Rcham prachim","The Ghanapati"),DURGA_SUKTAM,y("FR7ft78B7OI","Ratri Suktam","Challakere Brothers")],
   homa:["Navagraha Homa",y("_LPd7r5RS6A","Rahu Shanti Homa — at the VDS / Art of Living Bangalore Ashram, or any Art of Living ashram","Vaidic Dharma Sansthan · VDS"),y("-nYzin9nBXw","Durga Homa","Vaidic Dharma Sansthan · VDS"),y("ECb1fDw8epU","Nava Chandi Homa","Vaidic Dharma Sansthan · VDS"),y("_NbjEf0TcpU","Narasimha Homa","Vaidic Dharma Sansthan · VDS"),y("zPGZ3SkC8nY","Sarpa Suktam Homa","Vaidic Dharma Sansthan · VDS"),y("R1rayDrziR4","Grahan Shanti Homa — at an eclipse","Vaidic Dharma Sansthan · VDS")],
   puja:[y("eFg6QGT0svY","Pradosh Puja — Shiva worship at twilight","Vaidic Dharma Sansthan · VDS"),y("tcV17ng_8BA","Devi Puja with Gurudev","Vaidic Dharma Sansthan · VDS"),y("ehz9VPk-iUI","Gau Puja in Pitru Paksha — for the ancestors","Vaidic Dharma Sansthan · VDS")],
-  stotra:[y("DWyDQQbhHPo","Ugram Viram Mahavishnum — Ugra Narasimha","ISKCON Bangalore"),MAHISHA,SHYAMALA,y("H7FNxsTZ8OE","Sri Varaha Kavacham","Geethanjali"),Object.assign(y("9WqOMhEStTw","Kaal Bhairav Ashtakam — conditional, see below","Bhanu Narasimhan"), {start:37})],
+  stotra:[y("DWyDQQbhHPo","Ugram Viram Mahavishnum — Ugra Narasimha","ISKCON Bangalore"),MAHISHA,SHYAMALA,y("H7FNxsTZ8OE","Sri Varaha Kavacham","Geethanjali"),Object.assign(y("9WqOMhEStTw","Kaal Bhairav Ashtakam — conditional, see below","Bhanu Narasimhan"), {start:38})],
   bhajan:[]
  },
  ketu:{
