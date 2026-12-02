@@ -535,11 +535,10 @@ footer{max-width:var(--wrap);margin:0 auto;padding:var(--s6) var(--s5) var(--s7)
 <script src="deities.js"></script>
 <script src="app.js"></script>
 <script src="translit.js"></script>
-<!-- Visitor count: GoatCounter — no cookies, no personal data. Counts each page of the site (the part after #) as its own page; ignores localhost. -->
+<!-- Visit count (hits.sh, no account, no cookies): adds 1 each time the live site is opened. Not counted on localhost.
+     To see the numbers, open https://hits.sh/deivyanshuu.github.io/jyotish-remedies.svg?view=today-total -->
 <script>
-  window.goatcounter = {path: function(){ return location.pathname + (location.hash || "#home"); }};
-  window.addEventListener("hashchange", function(){ if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({path: location.pathname + (location.hash || "#home")}); });
+  if (/github\.io$/.test(location.hostname)) { new Image().src = "https://hits.sh/deivyanshuu.github.io/jyotish-remedies.svg"; }
 </script>
-<script data-goatcounter="https://jyotishremedies.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
