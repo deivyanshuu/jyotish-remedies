@@ -122,7 +122,7 @@ window.PRINCIPLES = [
  ["⛔","Don't strengthen blindly","Don't strengthen a graha that is weak in the Dashamsha. A Badhaka graha works against your nature — strengthening it is generally not good. Strengthening the Atmakaraka helps material growth but increases ahankara; the same caution applies to all chara karakas."],
  ["🎁","Be careful with gifts","What you give away carries the graha with it — a watch is Shani."],
  ["🌗","Emotion and environment","To remedy emotional energy, go to the Moon. To remedy a rashi — the environment — go to the Sun. Rashis are the environment; nakshatras are the energies behind it."],
- ["📿","How many times to chant","Chant a mantra 108 times or 32 times. 32 repetitions reach all five koshas — the five sheaths of the being."],
+ ["📿","How many times to chant","Chant a mantra 108 times. Chanting it 32 times is an exception, only for when there is no time for 108."],
  ["☀️","Surya Namaskar","Something everyone should keep up, every day."],
  ["🧘","In the end","After studying remedies in such detail: it is better simply to keep meditating, and to stay humble."]
 ];

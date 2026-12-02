@@ -56,8 +56,8 @@ const rec = r => (r && r.yt) ? `<a class="rec-a" href="https://www.youtube.com/w
 const listCard = x => `<a class="rec-a" href="https://www.youtube.com/playlist?list=${esc(x.list)}" target="_blank" rel="noopener"><img loading="lazy" src="https://i.ytimg.com/vi/${esc(x.thumb || "")}/mqdefault.jpg" alt=""><span><b>${esc(x.t)}</b><span>${esc(x.by)}</span></span></a>`;
 /* the full Navagraha Stotram, sung */
 const NAVA_STOTRAM = {yt:"g6zHBogmPnA", t:"Navagraha Stotram — all nine verses, with lyrics", by:"Rajshri Soul", dur:"4 min"};
-/* above a mantra that is chanted 108 or 32 times */
-const BEFORE = `<p class="before"><span class="label">Before chanting</span>Do Nadi Shodhana, Padma Sadhana or a short meditation before any mantra. Chant a mantra 108 times, or 32 times — 32 repetitions reach all five koshas.</p>`;
+/* above a mantra that is chanted 108 times (32 only as the exception) */
+const BEFORE = `<p class="before"><span class="label">Before chanting</span>Do Nadi Shodhana, Padma Sadhana or a short meditation before any mantra. Chant a mantra 108 times. Chanting it 32 times is an exception, only for when there is no time for 108.</p>`;
 /* above homas, stotrams and recordings: no count */
 const PREP = (label = "Before listening") => `<p class="before"><span class="label">${label}</span>Do Nadi Shodhana and Padma Sadhana, or sit for a short meditation.</p>`;
 /* names in remedy text that link to their recording */
@@ -98,8 +98,11 @@ const pagehead = (label, title, lede) => `<header class="ph"><p class="label">${
 const signSelect = (id, val, label) => `<label><span class="label">${label}</span><select id="${id}"><option value="">Choose a rashi</option>${SIGNS.map((s,i)=>`<option value="${i}" ${String(val)===String(i)?"selected":""}>${s} — ${SIGNS_HI[i]}</option>`).join("")}</select></label>`;
 const ord = n => n + (n%10===1 && n!==11 ? "st" : n%10===2 && n!==12 ? "nd" : n%10===3 && n!==13 ? "rd" : "th");
 function setTitle(t){ document.title = t ? `${t} — Jyotish Remedies` : "Jyotish Remedies"; }
-const ganeshaAnswer = (idx, why, hue) => { const nm = GANESHA12[idx];
-  return `<div class="answer" style="--h:${hue||"var(--accent)"}"><p class="label">${esc(why)}</p><p class="mantra">${esc(plain(nm[2]))}</p><p class="dev">${esc(window.DEVA ? window.DEVA.toDeva(nm[2]) : "")}</p><p class="muted">${nm[0]}, ${nm[1]}</p><p>Chant it 108 times, or 32 times, every day.</p></div>`; };
+/* how many times: 108 a day; for the Badhaka, build up to 10 malas */
+const COUNT_DAILY = "Chant it 108 times every day.";
+const COUNT_BADHAKA = "Start with 108 times a day and slowly build up to 10 malas — 1080 times — every day, especially for health-related issues. Chanting mentally is more powerful.";
+const ganeshaAnswer = (idx, why, hue, count = COUNT_DAILY) => { const nm = GANESHA12[idx];
+  return `<div class="answer" style="--h:${hue||"var(--accent)"}"><p class="label">${esc(why)}</p><p class="mantra">${esc(plain(nm[2]))}</p><p class="dev">${esc(window.DEVA ? window.DEVA.toDeva(nm[2]) : "")}</p><p class="muted">${nm[0]}, ${nm[1]}</p><p>${count}</p></div>`; };
 
 /* ---------------- mandala ---------------- */
 function mandala(size=360, mini=false){
@@ -354,7 +357,10 @@ V.badhaka = () => { setTitle("Badhaka");
         <li><span class="n">2</span><div id="bs2"></div></li>
         <li><span class="n">3</span><div id="bs3"></div></li>
       </ol>
-    </div>`, "find") +
+    </div>
+    <div class="bnote"><p class="label">One way among others</p>
+      <p>The rashi in front of the Badhaka graha is one way to select its mantra. There are others. The rashi the Badhaka graha itself sits in is also a consideration, for the matters of that house — it is shown with each answer above. Where it aspects, and which area of life it affects, matter too.</p>
+      <p>The decision on the Badhaka mantra has to be made after a holistic view of the chart, and after understanding what the native needs.</p></div>`, "find") +
   sec("Ganesha Dwadasha Nama Stotram", "The twelve names of Ganesha, in one stotram.", GANESHA12_STOTRA.map(([r,m])=>verse(r,m)).join(""));
 };
 function renderBadhaka(){
@@ -369,7 +375,9 @@ function renderBadhaka(){
     <div class="form">${b.lords.map(id=>signSelect(`b-${key}-${id}`, posOf(st, key, id, ref), `${first(G[id].n)} is placed in`)).join("")}</div>`;
   b.lords.forEach(id => { $(`#b-${key}-${id}`).onchange = e => { st[key+"_"+id] = e.target.value; save(); }; });
   const res = b.lords.map(id => { const p = posOf(st, key, id, ref); if (p === "") return "";
-    const opp = (+p + 6) % 12; return ganeshaAnswer(opp, `${first(G[id].n)} in ${SIGNS[+p]} · the rashi in front is ${SIGNS[opp]}, ${opp+1}`, G[id].hue); }).join("");
+    const opp = (+p + 6) % 12, own = GANESHA12[+p], h = ((+p - ref + 12) % 12) + 1;
+    return ganeshaAnswer(opp, `${first(G[id].n)} in ${SIGNS[+p]} · the rashi in front is ${SIGNS[opp]}, ${opp+1}`, G[id].hue, COUNT_BADHAKA) +
+      `<p class="balt"><span class="label">Also a consideration</span>The rashi it sits in — ${SIGNS[+p]}, ${+p+1}, the ${ord(h)} house from your ${key==="lagna" ? "Lagna" : "Moon"} — for the matters of that house: <b>${esc(plain(own[2]))}</b> (${own[0]}).</p>`; }).join("");
   $("#bs3").innerHTML = res || `<p class="muted">Choose where the Badhaka graha is placed.</p>`;
 }
 
