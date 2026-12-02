@@ -126,7 +126,7 @@ function mandala(size=360, mini=false){
 
 /* ================================================= VIEWS */
 const V = {};
-const NAV = [["navagraha","Grahas"],["rashis","Rashis"],["nakshatras","Nakshatras"],null,["badhaka","Badhaka"],["maraka","Maraka"],["sadesati","Sade Sati"],["rahukaal","Rahu Kaal"],["special","Special"],["mantras","Mantras"],["ishta","Ishta Devata"]];
+const NAV = [["navagraha","Grahas"],["rashis","Rashis"],["nakshatras","Nakshatras"],null,["badhaka","Badhaka"],["maraka","Maraka"],["sadesati","Sade Sati"],["rahukaal","Rahu Kaal"],["special","Special"],["mantras","Mantras"],["ishta","Ishta Devata"],["jukebox","Jukebox"]];
 const CONTENTS = [
  ["navagraha","The Navagrahas","Living a life as per the nine grahas — the Navagraha Stotram, Navagraha Suktam, Navagraha Homa, Surya Namaskar and meditation, with a page for each graha."],
  ["rashis","Rashis","The twelve signs — element, quality, lord and tree."],
@@ -137,6 +137,7 @@ const CONTENTS = [
  ["rahukaal","Rahu Kaal","What happens in Rahu's daily window, and the remedy — his Navagraha Stotram shloka."],
  ["special","Special remedies","Shani through the 8th, Marana Karaka Sthana, Neecha Bhanga, Lupta graha, Gandanta, Sarpa dosha, sleep and anxiety, and Papa dosha."],
  ["mantras","Mantras","Prasiddha mantras for the 6th, 8th and 12th houses, and the mantras for the day, from waking to sleep."],
+ ["jukebox","Jukebox","Every stotram and devotional song on the site in one place — choose by graha, or let it pick one for you."],
  ["ishta","Ishta Devata","The deity you first run to in trouble — how it is decided, and the devata for each graha or combination, with its stotram."]];
 
 V.home = () => {
@@ -350,7 +351,10 @@ V.badhaka = () => { setTitle("Badhaka");
      <li><h3>Ganapati Homa</h3><p>Any homa of Ganapati — for example a Ganapati Homa with aahutis of the Atharvashirsha mantras.</p><div class="recs">${rec({yt:"6riSEOW6-hk", title:"Ganapati Homa", by:"Vaidic Dharma Sansthan · VDS"})}</div></li>
      <li><h3>Foreign lands</h3><p>The remedy also lies with foreigners and foreign lands.</p></li></ul>`, "remedy") +
   sec("The Ganesha mantra for your Badhaka", "A specific remedy: one of the twelve names of Ganesha, found from where the Badhaka graha sits. Choose only one — from the Lagna or from the Moon, whichever you feel is affecting you more — and practise that one.", `
-    ${BEFORE}<div class="bfind">
+    <p class="before"><span class="label">Before chanting</span>Do Nadi Shodhana, Padma Sadhana or a short meditation first.</p>
+    <div class="wed mala"><p class="label">How many times, for the Badhaka</p><p class="wed-day">10 malas — 1080 times a day</p>
+      <p>Chant the Ganesha mantra of your Badhaka 10 malas every day, especially for health-related issues. Start with 108 times — one mala — and slowly build up to 10 malas. Chanting mentally is more powerful.</p></div>
+    <div class="bfind">
       <fieldset class="seg"><legend class="label">Count from</legend>${opt("lagna","The Lagna")}${opt("moon","The Moon")}</fieldset>
       <ol class="bsteps">
         <li><span class="n">1</span><div id="bs1"></div></li>
@@ -529,6 +533,79 @@ V.mantras = () => { setTitle("Mantras");
   DAILY.map(([when, name, m, mean], i) => sec(esc(when), `<span class="daynum">${String(i+1).padStart(2,"0")}</span>`, `<h3 class="sub" style="margin-top:0">${esc(name)}</h3>${verse(m, mean)}`, DAILY_ID[i])).join("");
 };
 
+/* ---------------- Jukebox: the melodic recordings of the whole site ---------------- */
+/* left out: Vedic chanting and recitation, rituals, and the Kaal Bhairav Ashtakam (a cautioned remedy) */
+const JUKE_SKIP = new Set(["Tm0TIh_aVeg","zufEizkaCnQ","o_cMw8q_A70","rURlsJmp2i4","PLebPQYXdjuU4KNMJyE22-3_9C00GqgJSI","9WqOMhEStTw"]);
+let JUKE = null;
+function jukeList(){
+  if (JUKE) return JUKE;
+  const by = {};
+  GRAHAS.forEach(g => ["stotra","devi","bhajan"].forEach(k => (HYMNS[g.id][k] || []).forEach(x => {
+    if (typeof x !== "object" || !x.yt || JUKE_SKIP.has(x.yt)) return;
+    (by[x.yt] = by[x.yt] || {yt:x.yt, t:x.t.replace(/ — for strength$/, ""), by:x.by, start:x.start, dur:x.dur, g:[]}).g.push(g.id);
+  })));
+  JUKE = [Object.assign({}, NAVA_STOTRAM, {g:GRAHAS.map(g => g.id)})].concat(Object.values(by));
+  return JUKE;
+}
+const jukeGlyphs = it => it.g.length === 9 ? `<span class="jk-all">All nine</span>` : it.g.map(id => `<span class="glyph" style="--h:${G[id].hue}" title="${esc(first(G[id].n))}">${G[id].gl}</span>`).join("");
+V.jukebox = () => { setTitle("Jukebox");
+  const L = jukeList();
+  return pagehead("Jukebox","Jukebox",`Stotrams, ashtakams and devotional songs from across the site — ${L.length} recordings to listen to with attention. Choose by graha, or let the jukebox choose for you.`) +
+  `<section class="jk-stage" aria-label="Now playing">
+     <div class="jk-screen" id="jk-screen"></div>
+     <div class="jk-now">
+       <p class="label" id="jk-label">Now playing</p>
+       <h2 id="jk-title"></h2>
+       <p class="jk-by" id="jk-by"></p>
+       <p class="jk-g" id="jk-g"></p>
+       <div class="jk-actions">
+         <button type="button" class="jk-btn jk-primary" id="jk-random"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Play something for me</button>
+         <a class="jk-btn" id="jk-yt" target="_blank" rel="noopener">Open on YouTube</a>
+       </div>
+       <p class="jk-hint muted">The random choice follows the graha you pick below.</p>
+     </div>
+   </section>
+   <div class="jk-filter" role="group" aria-label="Choose by graha">
+     <button type="button" data-g="" aria-pressed="true">All</button>
+     ${GRAHAS.map(g => `<button type="button" data-g="${g.id}" aria-pressed="false" style="--h:${g.hue}"><span class="glyph">${g.gl}</span>${esc(first(g.n))}</button>`).join("")}
+   </div>
+   <p class="jk-count muted" id="jk-count"></p>
+   <ol class="jk-list" id="jk-list"></ol>`;
+};
+function bindJukebox(){
+  const L = jukeList(), list = $("#jk-list"); if (!list) return;
+  let filter = "", current = null;
+  const pool = () => filter ? L.filter(it => it.g.includes(filter)) : L;
+  const thumb = it => `https://i.ytimg.com/vi/${it.yt}/hqdefault.jpg`;
+  const ytUrl = it => `https://www.youtube.com/watch?v=${it.yt}${it.start ? `&t=${it.start}s` : ""}`;
+  const show = (it, play) => {
+    current = it;
+    $("#jk-screen").innerHTML = play
+      ? `<iframe src="https://www.youtube-nocookie.com/embed/${it.yt}?autoplay=1&rel=0${it.start ? `&start=${it.start}` : ""}" title="${esc(it.t)}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`
+      : `<button type="button" class="jk-poster" aria-label="Play ${esc(it.t)}"><img src="${thumb(it)}" alt=""><span class="jk-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span></button>`;
+    $("#jk-label").textContent = play ? "Now playing" : "Ready to play";
+    $("#jk-title").textContent = it.t;
+    $("#jk-by").textContent = [it.by, mins(it.dur)].filter(Boolean).join(" · ");
+    $("#jk-g").innerHTML = jukeGlyphs(it);
+    $("#jk-yt").href = ytUrl(it);
+    const poster = $(".jk-poster"); if (poster) poster.onclick = () => show(it, true);
+    $$("#jk-list li").forEach(li => li.classList.toggle("on", li.dataset.yt === it.yt));
+  };
+  const draw = () => {
+    const P = pool();
+    $("#jk-count").textContent = `${P.length} recording${P.length === 1 ? "" : "s"}${filter ? ` for ${first(G[filter].n)}` : ""}`;
+    list.innerHTML = P.map(it => `<li data-yt="${it.yt}"><button type="button" class="jk-item"><img loading="lazy" src="https://i.ytimg.com/vi/${it.yt}/mqdefault.jpg" alt=""><span><b>${esc(it.t)}</b><span class="muted">${esc([it.by, mins(it.dur)].filter(Boolean).join(" · "))}</span><span class="jk-g">${jukeGlyphs(it)}</span></span></button></li>`).join("");
+    $$("#jk-list .jk-item").forEach(b => b.onclick = () => { show(L.find(x => x.yt === b.parentNode.dataset.yt), true); $(".jk-stage").scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block:"start"}); });
+    if (current) $$("#jk-list li").forEach(li => li.classList.toggle("on", li.dataset.yt === current.yt));
+  };
+  const pick = () => { const P = pool().filter(it => !current || it.yt !== current.yt || pool().length === 1); return P[Math.floor(Math.random() * P.length)]; };
+  $("#jk-random").onclick = () => show(pick(), true);
+  $$(".jk-filter button").forEach(b => b.onclick = () => {
+    filter = b.dataset.g; $$(".jk-filter button").forEach(x => x.setAttribute("aria-pressed", String(x === b))); draw();
+  });
+  draw(); show(pick(), false);
+}
+
 /* ---------------- Ishta Devata ---------------- */
 V.ishta = () => { setTitle("Ishta Devata");
   const S = (yt, t, by) => rec({yt, t, by});
@@ -562,6 +639,7 @@ const BIND = {
   graha: () => { const s = $("#kg-sign"); if (s){ s.onchange = renderKetu; renderKetu(); } const g = G[location.hash.split("/")[1] || ""]; bindDeities(g ? g.hue : ""); },
   badhaka: () => { $$('input[name="bfrom"]').forEach(r => r.onchange = () => { const st = store.get("badhaka", {}); st.from = r.value; store.set("badhaka", st); renderBadhaka(); }); renderBadhaka(); },
   special: bindTapas,
+  jukebox: bindJukebox,
   maraka: () => { const s = $("#m-lagna"); if (s){ s.onchange = renderMaraka; renderMaraka(); } }
 };
 function route(){

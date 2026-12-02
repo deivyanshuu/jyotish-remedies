@@ -109,6 +109,8 @@ h3{font-size:1.4rem}
 .wed{margin-top:var(--s5);padding:var(--s4) 0 var(--s4) var(--s5);border-left:4px solid var(--accent);max-width:var(--measure)}
 .wed .wed-day{font:500 2.6rem/1 var(--display);color:var(--accent);margin:var(--s1) 0 var(--s3)}
 .wed p:last-child{margin:0}
+.wed.mala{margin:0 0 var(--s6)}
+.wed.mala .wed-day{font-size:clamp(1.7rem,3vw,2.2rem)}
 /* how to fast, under Tapas */
 details.fast{margin-top:var(--s4);border-top:1px solid var(--rule);padding-top:var(--s3)}
 details.fast summary{cursor:pointer;font-weight:600;font-size:.92rem;color:var(--ink-2)}
@@ -137,6 +139,42 @@ details.fast dd{margin:0;color:var(--ink-2)}
 .jbtn[hidden]{display:none}
 @media (max-width:560px){ .jump{right:var(--s3);bottom:var(--s3)} }
 @media print{ .jump{display:none} }
+/* ---------- jukebox ---------- */
+.jk-stage{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:var(--s6);align-items:center;padding:var(--s6) 0;border-top:2px solid var(--ink);border-bottom:1px solid var(--rule);margin-bottom:var(--s6)}
+.ph + .jk-stage{border-top:0;padding-top:0}
+.jk-screen{aspect-ratio:16/9;background:var(--paper-2);position:relative;overflow:hidden}
+.jk-screen iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.jk-poster{position:absolute;inset:0;border:0;padding:0;margin:0;background:none;cursor:pointer;display:block;width:100%}
+.jk-poster img{width:100%;height:100%;object-fit:cover}
+.jk-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:68px;height:68px;border-radius:50%;display:grid;place-items:center;background:rgba(20,16,12,.72);color:#f7f2e8;transition:transform .2s ease}
+.jk-poster:hover .jk-play,.jk-poster:focus-visible .jk-play{transform:translate(-50%,-50%) scale(1.06);background:var(--accent)}
+.jk-now h2{font:500 clamp(1.7rem,2.6vw,2.3rem)/1.15 var(--display);margin:var(--s2) 0 var(--s2)}
+.jk-by{color:var(--ink-2);margin:0 0 var(--s2)}
+.jk-g{display:flex;flex-wrap:wrap;gap:var(--s2);align-items:baseline;margin:0}
+.jk-g .glyph{font-size:1.15rem}
+.jk-all{font:600 .7rem/1 var(--text);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.jk-actions{display:flex;flex-wrap:wrap;gap:var(--s3);margin:var(--s5) 0 var(--s3)}
+.jk-btn{display:inline-flex;align-items:center;gap:var(--s2);min-height:44px;padding:0 var(--s4);border:1px solid var(--rule-strong);background:none;color:var(--ink);font:500 .95rem/1 var(--text);text-decoration:none;cursor:pointer}
+.jk-btn:hover{border-color:var(--ink);color:var(--ink)}
+.jk-primary{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.jk-primary:hover{background:var(--accent);border-color:var(--accent);color:#fff}
+.jk-hint{font-size:.85rem;margin:0}
+.jk-filter{display:flex;flex-wrap:wrap;gap:var(--s2);margin-bottom:var(--s3)}
+.jk-filter button{display:inline-flex;align-items:baseline;gap:var(--s2);min-height:40px;padding:var(--s2) var(--s4);border:1px solid var(--rule);background:none;color:var(--ink-2);font:500 1rem/1.2 var(--display);cursor:pointer}
+.jk-filter button:hover{border-color:var(--ink-2);color:var(--ink)}
+.jk-filter button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.jk-filter button[aria-pressed="true"] .glyph{color:inherit}
+.jk-count{font-size:.9rem;margin:0 0 var(--s4)}
+.jk-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:0 var(--s6)}
+.jk-list li{border-top:1px solid var(--rule)}
+.jk-item{display:grid;grid-template-columns:112px 1fr;gap:var(--s3);align-items:center;width:100%;padding:var(--s3) 0;border:0;background:none;color:var(--ink);text-align:left;font:inherit;cursor:pointer}
+.jk-item img{width:112px;aspect-ratio:16/9;object-fit:cover;background:var(--paper-2)}
+.jk-item b{display:block;font-weight:600;font-size:.95rem;line-height:1.3}
+.jk-item .muted{display:block;font-size:.82rem;margin:2px 0 4px}
+.jk-item:hover b{color:var(--accent)}
+.jk-list li.on .jk-item b{color:var(--accent)}
+.jk-list li.on .jk-item img{outline:2px solid var(--accent);outline-offset:2px}
+@media (max-width:760px){ .jk-stage{grid-template-columns:1fr;gap:var(--s4)} }
 /* asanas: the name opens a small card */
 button.asana{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-decoration-style:dotted;text-decoration-color:var(--accent);text-underline-offset:3px}
 button.asana:hover{color:var(--accent)}
@@ -497,5 +535,11 @@ footer{max-width:var(--wrap);margin:0 auto;padding:var(--s6) var(--s5) var(--s7)
 <script src="deities.js"></script>
 <script src="app.js"></script>
 <script src="translit.js"></script>
+<!-- Visitor count: GoatCounter — no cookies, no personal data. Counts each page of the site (the part after #) as its own page; ignores localhost. -->
+<script>
+  window.goatcounter = {path: function(){ return location.pathname + (location.hash || "#home"); }};
+  window.addEventListener("hashchange", function(){ if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({path: location.pathname + (location.hash || "#home")}); });
+</script>
+<script data-goatcounter="https://jyotishremedies.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
