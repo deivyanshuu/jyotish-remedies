@@ -139,6 +139,22 @@ details.fast dd{margin:0;color:var(--ink-2)}
 .jbtn[hidden]{display:none}
 @media (max-width:560px){ .jump{right:var(--s3);bottom:var(--s3)} }
 @media print{ .jump{display:none} }
+/* ---------- Vaastu: the eight directions ---------- */
+.vgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;max-width:560px;background:var(--rule);border:1px solid var(--rule)}
+.vc{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;aspect-ratio:1/1;background:var(--paper);text-decoration:none;color:var(--ink);text-align:center;padding:var(--s3)}
+a.vc:hover{background:var(--paper-2)} a.vc:hover .vc-dik{color:var(--accent)}
+.vc-dir{font:600 .72rem/1 var(--text);letter-spacing:.14em;color:var(--muted)}
+.vc-dik{font:500 clamp(1.05rem,2.4vw,1.45rem)/1.2 var(--display)}
+.vc-g{display:flex;gap:var(--s3);font:400 1.15rem/1 var(--display);margin-top:var(--s1)}
+.vc-g span:first-child{color:var(--ink)} .vc-g span:last-child{color:var(--accent)}
+.vc-mid{background:var(--paper-2)}
+.diklist{list-style:none;margin:0;padding:0}
+.diklist > li{padding:var(--s6) 0;border-top:1px solid var(--rule)}
+.diklist > li:first-child{border-top:0;padding-top:0}
+.diklist header{display:flex;gap:var(--s4);align-items:baseline;margin-bottom:var(--s3)}
+.diklist header .vc-dir{min-width:2.4rem;font-size:.85rem}
+.diklist header h3{font-size:1.6rem}
+.diklist header p{margin:var(--s1) 0 0;font-size:.92rem}
 /* ---------- jukebox ---------- */
 .jk-stage{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:var(--s6);align-items:center;padding:var(--s6) 0;border-top:2px solid var(--ink);border-bottom:1px solid var(--rule);margin-bottom:var(--s6)}
 .ph + .jk-stage{border-top:0;padding-top:0}
@@ -360,7 +376,7 @@ figure.wimg figcaption a{display:block;background:rgba(20,16,12,.7);color:#f4ede
 .ghead .divine .label{display:block;margin-bottom:var(--s1)}
 .ghead .divine b{font:600 1.3rem/1 var(--display);color:var(--h-ink,var(--ink))}
 .ghead .divine i{color:var(--muted)}
-.scale{--x:#b3261e;--l:#7a2836;--o:#6f7a24;--b:#2e8b3e;--e:#7a2836;list-style:none;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:0 3px;margin:0 0 var(--s7)}
+.scale{--x:#b3261e;--l:#d9822b;--o:#8db04a;--b:#2e8b3e;--e:#d9822b;list-style:none;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:0 3px;margin:0 0 var(--s7)}
 .sub{font:500 1.45rem/1.2 var(--display);margin:var(--s7) 0 var(--s4)}
 .sub small{display:block;font:400 .9rem/1.45 var(--text);color:var(--muted);margin-top:var(--s1)}
 .scale li{border-top:6px solid var(--c);padding:var(--s3) var(--s3) 0 0}
@@ -368,8 +384,9 @@ figure.wimg figcaption a{display:block;background:rgba(20,16,12,.7);color:#f4ede
 .scale li .label{margin-bottom:var(--s1)}
 .scale .t-x{--c:var(--x)} .scale .t-l{--c:var(--l)} .scale .t-o{--c:var(--o)} .scale .t-b{--c:var(--b)} .scale .t-e{--c:var(--e)}
 .scale .t-b p:last-child{font-weight:600}
-@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .scale{--x:#e8705f;--l:#c46b78;--o:#b4bf63;--b:#6fcf7f;--e:#c46b78} }
-:root[data-theme="dark"] .scale{--x:#e8705f;--l:#c46b78;--o:#b4bf63;--b:#6fcf7f;--e:#c46b78}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .scale{--x:#e8705f;--l:#e9a55c;--o:#a9c968;--b:#6fcf7f;--e:#e9a55c} }
+:root[data-theme="dark"] .scale{--x:#e8705f;--l:#e9a55c;--o:#a9c968;--b:#6fcf7f;--e:#e9a55c}
+:root[data-theme="dim"] .scale{--x:#f08a78;--l:#ecb06a;--o:#b3d170;--b:#7fd88e;--e:#ecb06a}
 @media (max-width:760px){ .scale{grid-template-columns:1fr;gap:var(--s3)} .scale li{border-top:0;border-left:5px solid var(--c);padding:0 0 0 var(--s3)} }
 .climb{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:var(--s7)}
 .climb .label{margin-bottom:var(--s3)}

@@ -126,7 +126,7 @@ function mandala(size=360, mini=false){
 
 /* ================================================= VIEWS */
 const V = {};
-const NAV = [["navagraha","Grahas"],["rashis","Rashis"],["nakshatras","Nakshatras"],null,["badhaka","Badhaka"],["maraka","Maraka"],["sadesati","Sade Sati"],["rahukaal","Rahu Kaal"],["special","Special"],["mantras","Mantras"],["ishta","Ishta Devata"],["jukebox","Jukebox"]];
+const NAV = [["navagraha","Grahas"],["rashis","Rashis"],["nakshatras","Nakshatras"],null,["badhaka","Badhaka"],["maraka","Maraka"],["sadesati","Sade Sati"],["rahukaal","Rahu Kaal"],["special","Special"],["mantras","Mantras"],["vaastu","Vaastu"],["ishta","Ishta Devata"],["jukebox","Jukebox"]];
 const CONTENTS = [
  ["navagraha","The Navagrahas","Living a life as per the nine grahas — the Navagraha Stotram, Navagraha Suktam, Navagraha Homa, Surya Namaskar and meditation, with a page for each graha."],
  ["rashis","Rashis","The twelve signs — element, quality, lord and tree."],
@@ -137,6 +137,7 @@ const CONTENTS = [
  ["rahukaal","Rahu Kaal","What happens in Rahu's daily window, and the remedy — his Navagraha Stotram shloka."],
  ["special","Special remedies","Shani through the 8th, Marana Karaka Sthana, Neecha Bhanga, Lupta graha, Gandanta, Sarpa dosha, sleep and anxiety, and Papa dosha."],
  ["mantras","Mantras","Prasiddha mantras for the 6th, 8th and 12th houses, and the mantras for the day, from waking to sleep."],
+ ["vaastu","Vaastu remedies and Kaal Chakra prayers","The eight directions — their Dikpalas, the graha of each direction in Vaastu and in the Kaal Chakra, the Vedic chant for each Dikpala, and the Varaha Kavacham for all directions, above and below."],
  ["jukebox","Jukebox","Every stotram and devotional song on the site in one place — choose by graha, or let it pick one for you."],
  ["ishta","Ishta Devata","The deity you first run to in trouble — how it is decided, and the devata for each graha or combination, with its stotram."]];
 
@@ -531,6 +532,49 @@ V.mantras = () => { setTitle("Mantras");
   sec("Prasiddha mantras", "Mantras already made siddha by generations of practice — anyone can use them. For the 6th, 8th and 12th houses, the number of syllables is the house: six syllables for 6th-house issues such as disease, enemies and debts; eight for the 8th; twelve for the 12th.", BEFORE + PRASIDDHA.map(item).join(""), "prasiddha") +
   `<header class="parthead" id="daily"><p class="label">Dinacharya</p><h2>Mantras for the day</h2><p class="muted">From waking to sleep. Each is said once, at its moment. From the Art of Living Jyotish Vastu Academy.</p></header>` +
   DAILY.map(([when, name, m, mean], i) => sec(esc(when), `<span class="daynum">${String(i+1).padStart(2,"0")}</span>`, `<h3 class="sub" style="margin-top:0">${esc(name)}</h3>${verse(m, mean)}`, DAILY_ID[i])).join("");
+};
+
+/* ---------------- Vaastu remedies and Kaal Chakra prayers ---------------- */
+/* direction, Dikpala, Vaastu graha (inner ring), Kaal Chakra graha (outer ring), Vedic verse for the Dikpala, its meaning, Ghanapati recordings, Varaha Kavacham protector */
+const GH = "The Ghanapati";
+const DIK = [
+ ["E","East","Indra","surya","surya","indro jyeṣṭhām anu nakṣatram eti","Indra moves with the Jyeshtha nakshatra (Nakshatra Suktam).",
+   [["rsb17JyE8Gk","Jyeshtha Nakshatra mantra — to Indra","7 min"],["4VnLaJQODvY","Yajnena Gaatum — invoking Indra, Rig Veda","5 min"]],"Varaha"],
+ ["SE","South-east","Agni","shukra","mangala","agnir naḥ pātu kṛttikāḥ","May Agni, with the Krittikas, protect us.",
+   [["JDmDdCDRj7Y","Krittika Nakshatra mantra — to Agni","10 min"],["t0v7wogWVf0","Te Te Agne — for long life, and to drive away evil forces","6 min"]],"Gadadhara"],
+ ["S","South","Yama","mangala","guru","apa pāpmānaṃ bharaṇīr bharantu | tad yamo rājā bhagavān vicaṣṭām","May the Bharanis carry away sin; may King Yama, the blessed one, watch over it.",
+   [["WIjlie1u6iE","Bharani Nakshatra mantra — to Yama","6 min"]],"Dandakantaka — the end of the terrible ones"],
+ ["SW","South-west","Nirriti","rahu","budha","mūlaṃ prajāṃ vīravatīṃ videya | parācyetu nirṛtiḥ parācā","May I gain the root, and offspring rich in heroes; may Nirriti go far away.",
+   [["1gdUtJ25q2I","Mula Nakshatra mantra — to Nirriti","7 min"]],"Gadadhara"],
+ ["W","West","Varuna","shani","shukra","kṣatrasya rājā varuṇo'dhirājaḥ","Varuna, king of rulers, the overlord (Shatabhisha).",
+   [["a9hJKVpJRAY","Shatabhisha Nakshatra mantra — to Varuna","7 min"],["sHjOcCc6Ajo","Dhruvante Raja Varuna — Rig Veda","10 min"]],"Hiranyaksha-hara, the mace-bearer"],
+ ["NW","North-west","Vayu","chandra","shani","namo brahmaṇe namaste vāyo | tvameva pratyakṣaṃ brahmāsi","Salutations to Brahman. Salutations to you, Vayu — you alone are the visible Brahman (Taittiriya Upanishad).",
+   [["dsG-4bbp9IE","Shikshavalli — Taittiriya Upanishad","21 min"],["dXdTmgqvAZU","Swati Nakshatra mantra — to Vayu","7 min"]],"Gadadhara"],
+ ["N","North","Kubera","budha","chandra","rājādhirājāya prasahya sāhine | namo vayaṃ vaiśravaṇāya kurmahe","To the king of kings, who prevails over all — we bow to Vaishravana (Kubera).",
+   [["JXP9S5GZU7A","Mantra Pushpam — Kubera's verse is traditionally chanted at its close","7 min"]],"Bhumi-hrit — he who lifted the earth"],
+ ["NE","North-east","Ishana","guru","rahu","īśānaḥ sarvavidyānām īśvaraḥ sarvabhūtānām","Ishana, lord of all knowledge, ruler of all beings (Mahanarayana Upanishad).",
+   [["VvbotliFwdg","Shivopasana and Rudra mantras — Mahanarayana Upanishad","7 min"],["ImPjtHpK3b0","Ardra Nakshatra mantra — to Rudra","7 min"]],"Gadadhara"]
+];
+V.vaastu = () => { setTitle("Vaastu and Kaal Chakra");
+  const cell = code => { const d = DIK.find(x => x[0] === code);
+    return `<a class="vc" href="#vaastu/dik-${code.toLowerCase()}"><span class="vc-dir">${code}</span><span class="vc-dik">${d[2]}</span><span class="vc-g"><span title="Vaastu">${G[d[3]].gl}</span><span title="Kaal Chakra">${G[d[4]].gl}</span></span></a>`; };
+  return pagehead("Vaastu","Vaastu remedies and Kaal Chakra prayers","Each of the eight directions has its Dikpala, its guardian deity, and a graha. In Vaastu the grahas rule the directions in one order; in the Kaal Chakra, in another. Pray to the Dikpala of a direction with its Vedic chant.") +
+  sec("The eight directions", "Each square: the direction, its Dikpala, and two grahas — first the Vaastu graha, then the Kaal Chakra graha. Choose a direction for its chant.", `<div class="vgrid" role="group" aria-label="The eight directions">
+     ${cell("NW")}${cell("N")}${cell("NE")}${cell("W")}
+     <div class="vc vc-mid"><span class="label">Above</span><span class="vc-dik">Hrishikesha</span><span class="label" style="margin-top:var(--s3)">Below</span><span class="vc-dik">Vayu-vahana</span><span class="muted small">Varaha Kavacham</span></div>
+     ${cell("E")}${cell("SW")}${cell("S")}${cell("SE")}</div>
+     <div class="table" style="margin-top:var(--s6)"><table class="cards"><thead><tr><th>Direction</th><th>Dikpala</th><th>Vaastu graha</th><th>Kaal Chakra graha</th></tr></thead><tbody>
+     ${DIK.map(d => `<tr><td><b>${d[1]}</b></td><td data-l="Dikpala">${d[2]}</td><td data-l="Vaastu graha">${lord(d[3])}</td><td data-l="Kaal Chakra graha">${lord(d[4])}</td></tr>`).join("")}</tbody></table></div>`, "directions") +
+  sec("Vaastu remedies — the Dikpala of each direction", "For a direction, chant the Vedic verse of its Dikpala, or listen to it with attention. Recordings by The Ghanapati.", PREP("Before chanting or listening") +
+     `<ol class="diklist">${DIK.map(d => `<li id="dik-${d[0].toLowerCase()}"><header><span class="vc-dir">${d[0]}</span><div><h3>${d[2]}</h3><p class="muted">${d[1]} · Vaastu: ${lord(d[3])} · Kaal Chakra: ${lord(d[4])}</p></div></header>
+        ${verse(d[5], d[6])}<div class="recs">${d[7].map(([yt, title, dur]) => rec({yt, title, by:GH, dur})).join("")}</div></li>`).join("")}</ol>`, "vaastu-remedies") +
+  sec("Kaal Chakra prayers — the Varaha Kavacham", "Lord Varaha guards every direction, and above and below. Verses 28 and 29 of the Varaha Kavacham.", PREP("Before reciting") +
+     verse("varāhaḥ pūrvataḥ pātu dakṣiṇe daṇḍakāntakaḥ | hiraṇyākṣaharaḥ pātu paścime gadāyudhaḥ", "May Varaha protect the east; the destroyer of the terrible ones, the south; may the slayer of Hiranyaksha, bearing the mace, protect the west.", "", "Verse 28") +
+     verse("uttare bhūmihṛt pātu adhastād vāyuvāhanaḥ | ūrdhvaṃ pātu hṛṣīkeśo digvidikṣu gadādharaḥ", "May he who lifted the earth protect the north; he who rides the wind, below; may Hrishikesha protect above; and the bearer of the mace, every direction and every point between.", "", "Verse 29") +
+     `<div class="table" style="margin:var(--s6) 0"><table class="cards"><thead><tr><th>Where</th><th>Protected by</th></tr></thead><tbody>
+       ${[["East","Varaha"],["South","Dandakantaka — the end of the terrible ones"],["West","Hiranyaksha-hara — the slayer of Hiranyaksha, bearing the mace"],["North","Bhumi-hrit — he who lifted the earth"],["South-east, south-west, north-west, north-east","Gadadhara — the bearer of the mace, in every direction and every point between"],["Above","Hrishikesha"],["Below","Vayu-vahana — he who rides the wind"]].map(([w, b]) => `<tr><td><b>${w}</b></td><td data-l="Protected by">${b}</td></tr>`).join("")}</tbody></table></div>
+     <div class="recs">${rec({yt:"H7FNxsTZ8OE", title:"Sri Varaha Kavacham", by:"Geethanjali"})}</div>
+     <p class="note">Translation of the Varaha Kavacham by P. R. Ramachander.</p>`, "kaal-chakra");
 };
 
 /* ---------------- Jukebox: the melodic recordings of the whole site ---------------- */
