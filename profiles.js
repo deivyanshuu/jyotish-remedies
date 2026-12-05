@@ -55,14 +55,12 @@ window.PROFILE = {
  },
  rahu:{
   divine:["Mada","intoxication, exhilaration","Tirobhava — the veil of ignorance."],
-  scale:[["x","Chaos · Ignorance · Doubts"],["l","Confusion · Fears and phobias"],["o","Unconventional thinking · Finding hacks · Risk-taking"],["b","Svadhyaya · Crossing the boundary"],["e","Obsession · Insatiable hunger for more"],["x","Addiction · Deceit"]],
   ladder:["Chaos, disruption, ignorance, doubts","Unconventional","Finding hacks — the cheat code","Risk-taker","Unconventional observation — beyond logic","Svadhyaya","Crossing the boundary"],
   anti:"Mercury, Jupiter. The path is pranayama, Sudarshan Kriya and mantra; best of all, Sahaj Samadhi meditation.",
   guide:["Observe the scenery, and move to the seer — drashtu svarupe avasthanam.","Practise mental silence."]
  },
  ketu:{
   divine:["Gati","movement","Movement towards freedom and intuition."],
-  scale:[["x","Self-harm · Immorality"],["l","Blind following · Carelessness · Indecisiveness"],["o","Detachment · A feeling of freedom"],["b","Intuition"],["e","Isolation · Nothing matters"],["x","Restlessness without direction"]],
   ladder:["Self-harm","Immorality, anti-social","Blind following","Mistakes","Forgetfulness, carelessness","Indecisiveness","Feeling of freedom","Intuition"],
   anti:"Rahu, Jupiter. The path is pranayama, Sudarshan Kriya and meditation; best of all, Sahaj Samadhi meditation.",
   guide:["Guru sharanam. Ishvara sharanam.","Take guidance — follow someone you trust before any decision."]

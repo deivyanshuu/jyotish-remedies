@@ -273,9 +273,11 @@ V.graha = id => {
       <p class="divine"><span class="label">Divine quality</span><b>${P.divine[0]}</b> <i>${esc(P.divine[1])}</i></p>
       <dl class="facts">${facts.map(([k,v])=>`<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl></div>
   </header>
-  ${sec("The energy", `How ${esc(first(g.n))} shows itself in a life, and the scale from its poorest to its best expression.`, `<div class="energy"><div class="ok"><p class="label">In balance</p><p>${esc(g.good)}</p></div><div class="ko"><p class="label">Out of balance</p><p>${esc(g.bad)}</p></div></div>
-    <h3 class="sub">The scale of its energy<small>${P.scale ? "Green is the best expression of the energy; red is the poorest — too little on the left, too much on the right." : "From the poorest expression, in red, to the best, in green."}</small></h3>${scale}
-    <div class="climb"><div><p class="label">${P.scale ? "Moving up the scale" : "The scale, from low to high"}</p>${ladder}</div></div>`, "energy")}
+  ${sec("The energy", `How ${esc(first(g.n))} shows itself in a life, from its poorest to its best expression.`, `<div class="energy"><div class="ok"><p class="label">In balance</p><p>${esc(g.good)}</p></div><div class="ko"><p class="label">Out of balance</p><p>${esc(g.bad)}</p></div></div>
+    ${P.scale ? `<h3 class="sub">The scale of its energy<small>Green is the best expression of the energy; red is the poorest — too little on the left, too much on the right.</small></h3>${scale}
+    <div class="climb"><div><p class="label">Moving up the scale</p>${ladder}</div></div>`
+    : `<h3 class="sub">The pyramid of its energy<small>${esc(first(g.n))} is not tied to a chakra, so its energy is a climb rather than a scale: from the base, in red, to the peak, in green.</small></h3>
+    <ol class="pyramid" style="--n:${P.ladder.length}">${P.ladder.slice().reverse().map((s, j, a) => `<li style="--w:${Math.round(34 + 66 * j / (a.length - 1))}%;--p:${Math.round((a.length - 1 - j) / (a.length - 1) * 100)}%"><span>${esc(s)}</span></li>`).join("")}</ol>`}`, "energy")}
   ${sec("Deities", "The divine forms through which this energy is approached in worship. Choose one to read about it.", `<div class="deities">${deity(g.adhi,"Adhi devata")}${deity(g.praty,"Pratyadhi devata")}${deity(g.mv,"Mahavidya")}${deity(g.av,"Vishnu avatar")}${deity(g.jl,"Jyotirlinga")}</div><div id="dpanel" class="dpanel" hidden></div>`, "deities")}
   ${sec("Tree", "", `<div class="tree">${photo(g.treeWiki, g.samidh, 500)}<div><p class="label">Sacred tree, used in its homa</p><p class="big">${esc(g.samidh)}</p>${g.tree!=="—"?`<p class="label">Kind of tree</p><p class="big">${esc(g.tree)}</p>`:""}</div></div>`)}
   ${sec("Navagraha Stotram", "Vyasa's verse for this graha. Recite it daily, or 108 times on its day.", BEFORE + verse(g.stotra, g.meaning, g.hue) + `<p class="label" style="margin:var(--s5) 0 var(--s3)">All nine verses, sung</p><div class="recs">${rec(NAVA_STOTRAM)}</div>`)}
