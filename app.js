@@ -151,7 +151,7 @@ V.home = () => {
     <figure>${mandala(360)}<figcaption class="label">The Navagraha mandala · today's graha is marked</figcaption></figure>
   </section>
   <section class="today" style="--h:${t.hue}"><header><p class="label">Today, ${t.day}</p><h2><a href="#graha/${t.id}">${esc(t.n)}</a></h2><p class="muted" style="margin:var(--s2) 0 0">${esc(t.title)}</p></header>
-    <div>${BEFORE}${verse(t.stotra, t.meaning, t.hue, "Navagraha Stotram")}</div></section>
+    <div>${BEFORE}${verse(t.stotra, t.meaning, t.hue, "Navagraha Stotram · Veda Vyasa")}</div></section>
   <section class="contents" aria-label="Contents"><p class="label" style="margin-bottom:var(--s4)">Contents</p><ol>${CONTENTS.map(([k,h,p]) => `<li><a href="#${k}">${h}</a><p>${p}</p></li>`).join("")}</ol></section>`;
 };
 
@@ -550,8 +550,10 @@ const GRAHA_PRAYER = {
  shani:  ["Ma Chandi", [["ygMMEyB73Xs","Durga Saptashati Parayanam — Chandi Path","Vaidic Dharma Sansthan · VDS"],["XKx4M9W8oSs","Mahishasura Mardini","Anandmurti Gurumaa"]]],
  rahu:   ["Kaala Bhairava", [["H7FNxsTZ8OE","Sri Varaha Kavacham — Rahu's avatar, Varaha","Geethanjali"],["DWyDQQbhHPo","Ugram Viram Mahavishnum — Ugra Narasimha","ISKCON Bangalore"]]]
 };
+/* where each Dikpala verse comes from */
+const DIK_SRC = {E:"Nakshatra Suktam · Taittiriya Brahmana", SE:"Nakshatra Suktam · Taittiriya Brahmana", S:"Nakshatra Suktam · Taittiriya Brahmana", SW:"Nakshatra Suktam · Taittiriya Brahmana", W:"Nakshatra Suktam · Taittiriya Brahmana", NW:"Taittiriya Upanishad · Shikshavalli", N:"Mantra Pushpam · Taittiriya Aranyaka", NE:"Mahanarayana Upanishad"};
 const DIK = [
- ["E","East","Indra","surya","surya","indro jyeṣṭhām anu nakṣatram eti","Indra moves with the Jyeshtha nakshatra (Nakshatra Suktam).",
+ ["E","East","Indra","surya","surya","indro jyeṣṭhām anu nakṣatram eti","Indra moves with the Jyeshtha nakshatra.",
    [["rsb17JyE8Gk","Jyeshtha Nakshatra mantra — to Indra","7 min"],["4VnLaJQODvY","Yajnena Gaatum — invoking Indra, Rig Veda","5 min"]],"Varaha"],
  ["SE","South-east","Agni","shukra","mangala","agnir naḥ pātu kṛttikāḥ","May Agni, with the Krittikas, protect us.",
    [["JDmDdCDRj7Y","Krittika Nakshatra mantra — to Agni","10 min"],["t0v7wogWVf0","Te Te Agne — for long life, and to drive away evil forces","6 min"]],"Gadadhara"],
@@ -561,11 +563,11 @@ const DIK = [
    [["1gdUtJ25q2I","Mula Nakshatra mantra — to Nirriti","7 min"]],"Gadadhara"],
  ["W","West","Varuna","shani","shukra","kṣatrasya rājā varuṇo'dhirājaḥ","Varuna, king of rulers, the overlord (Shatabhisha).",
    [["a9hJKVpJRAY","Shatabhisha Nakshatra mantra — to Varuna","7 min"],["sHjOcCc6Ajo","Dhruvante Raja Varuna — Rig Veda","10 min"]],"Hiranyaksha-hara, the mace-bearer"],
- ["NW","North-west","Vayu","chandra","shani","namo brahmaṇe namaste vāyo | tvameva pratyakṣaṃ brahmāsi","Salutations to Brahman. Salutations to you, Vayu — you alone are the visible Brahman (Taittiriya Upanishad).",
+ ["NW","North-west","Vayu","chandra","shani","namo brahmaṇe namaste vāyo | tvameva pratyakṣaṃ brahmāsi","Salutations to Brahman. Salutations to you, Vayu — you alone are the visible Brahman.",
    [["dsG-4bbp9IE","Shikshavalli — Taittiriya Upanishad","21 min"],["dXdTmgqvAZU","Swati Nakshatra mantra — to Vayu","7 min"]],"Gadadhara"],
  ["N","North","Kubera","budha","chandra","rājādhirājāya prasahya sāhine | namo vayaṃ vaiśravaṇāya kurmahe","To the king of kings, who prevails over all — we bow to Vaishravana (Kubera).",
    [["JXP9S5GZU7A","Mantra Pushpam — Kubera's verse is traditionally chanted at its close","7 min"]],"Bhumi-hrit — he who lifted the earth"],
- ["NE","North-east","Ishana","guru","rahu","īśānaḥ sarvavidyānām īśvaraḥ sarvabhūtānām","Ishana, lord of all knowledge, ruler of all beings (Mahanarayana Upanishad).",
+ ["NE","North-east","Ishana","guru","rahu","īśānaḥ sarvavidyānām īśvaraḥ sarvabhūtānām","Ishana, lord of all knowledge, ruler of all beings.",
    [["VvbotliFwdg","Shivopasana and Rudra mantras — Mahanarayana Upanishad","7 min"],["ImPjtHpK3b0","Ardra Nakshatra mantra — to Rudra","7 min"]],"Gadadhara"]
 ];
 /* the round compass of the eight directions: north at the top, Ketu ji at the centre */
@@ -600,11 +602,11 @@ const DIK_TABS = [["chant","Vedic chant"],["vaastu","Vaastu remedy"],["prayer","
 function dikPanel(){
   const d = DIK.find(x => x[0] === vState.dir), vg = G[d[3]], kg = G[d[4]], kp = GRAHA_PRAYER[d[4]];
   const body = {
-    chant: () => PREP("Before chanting or listening") + `<p class="label">The Dikpala — ${d[2]}</p>${verse(d[5], d[6])}<div class="recs">${d[7].map(([yt, title, dur]) => rec({yt, title, by:GH, dur})).join("")}</div>`,
+    chant: () => PREP("Before chanting or listening") + `<p class="label">The Dikpala — ${d[2]}</p>${verse(d[5], d[6], "", "Source · " + DIK_SRC[d[0]])}<div class="recs">${d[7].map(([yt, title, dur]) => rec({yt, title, by:GH, dur})).join("")}</div>`,
     vaastu: () => `<p>The ${d[1].toLowerCase()} is ruled by ${lord(d[3])} in Vaastu. To increase auspiciousness:</p>
       <ul class="dikul">${(REMEDIES[vg.id].auspicious || []).map(x => `<li>${linkify(x)}</li>`).join("")}</ul>
       <p class="muted small">All of ${esc(first(vg.n))}'s remedies — lifestyle, what to keep and to donate, tirtha and tapas — are on <a href="#graha/${vg.id}/remedies">${esc(first(vg.n))}'s page</a>.</p>`,
-    prayer: () => PREP("Before reciting or listening") + `${verse(kg.stotra, kg.meaning, kg.hue, "Navagraha Stotram")}
+    prayer: () => PREP("Before reciting or listening") + `${verse(kg.stotra, kg.meaning, kg.hue, "Navagraha Stotram · Veda Vyasa")}
       <p>Pray to <b>${kp[0]}</b>, who presides over ${esc(first(kg.n))}, and to ${esc(kg.av)}, the Vishnu avatar of ${esc(first(kg.n))}.</p>
       <div class="recs">${kp[1].map(([yt, title, by]) => rec({yt, title, by})).join("")}</div>
       ${KAVACH.some(h => h.p.includes(kg.id)) ? `<p class="kvlinks"><span class="label">Kavachams for ${esc(first(kg.n))}</span>${KAVACH.filter(h => h.p.includes(kg.id)).map(h => `<a href="#vaastu/kavachams" data-kv="${h.id}" data-kg="${kg.id}">${esc(h.t)}</a>`).join("")}</p>` : ""}`
@@ -666,7 +668,7 @@ function bindKavach(){
          <h3 class="kv-title">${esc(h.t)}</h3>
          <p class="muted small" style="margin:0 0 var(--s3)">${esc(h.src)}${h.sa ? " · " + esc(h.sa) : ""} · ${glyphs(h)}</p>
          ${h.note ? `<p class="kv-note">${esc(h.note)}</p>` : ""}
-         ${h.v ? verse(h.v, "", "", "The verse") : ""}
+         ${h.v ? verse(h.v, "", "", "Source · " + esc(h.src)) : ""}
          ${h.rec ? `<div class="recs">${rec({yt:h.rec, title:"Sri " + h.t, by:"Geethanjali"})}</div>` : ""}
          <div class="table"><table class="cards"><thead><tr><th>${h.rel ? "Side" : "Direction"}</th><th>Protector</th><th>Meaning</th><th>How sure</th></tr></thead><tbody>
            ${KV_ALL.filter(([k]) => h.d[k]).map(([k, nm]) => { const e = h.d[k], dd = KV_DIRS.find(x => x && x[0] === k); return `<tr><td>${h.rel && dd ? dd[2] : nm}</td><td data-l="Protector"><b>${esc(plain(e[0]))}</b></td><td data-l="Meaning">${esc(e[1])}</td><td data-l="How sure" class="muted small">${KV_SURE[e[2]]}</td></tr>`; }).join("")}</tbody></table></div>
