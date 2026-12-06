@@ -572,6 +572,10 @@ V.vaastu = () => { setTitle("Vaastu and Kaal Chakra");
   const cell = code => { const d = DIK.find(x => x[0] === code);
     return `<a class="vc" href="#vaastu/dik-${code.toLowerCase()}"><span class="vc-dir">${code}</span><span class="vc-dik">${d[2]}</span><span class="vc-g"><span title="Vaastu">${G[d[3]].gl}</span><span title="Kaal Chakra">${G[d[4]].gl}</span></span></a>`; };
   return pagehead("Vaastu","Vaastu remedies and Kaal Chakra prayers","Each of the eight directions has its Dikpala, its guardian deity, and a graha. In Vaastu the grahas rule the directions in one order; in the Kaal Chakra, in another. Pray to the Dikpala of a direction with its Vedic chant.") +
+  `<nav class="vjump" aria-label="Go to">
+     <a href="#vaastu/vaastu-remedies"><span class="label">Listen and chant</span><b>Vedic chantings</b><span class="muted">The Dikpala of each direction, its Vaastu remedy and its Kaal Chakra prayer</span></a>
+     <a href="#vaastu/kavachams"><span class="label">Recite</span><b>Kavachams</b><span class="muted">${KAVACH.length} hymns that place a protector in every direction</span></a>
+   </nav>` +
   sec("The eight directions", "Each square: the direction, its Dikpala, and two grahas — first the Vaastu graha, then the Kaal Chakra graha. Choose a direction for its chant.", `<div class="vgrid" role="group" aria-label="The eight directions">
      ${cell("NW")}${cell("N")}${cell("NE")}${cell("W")}
      <div class="vc vc-mid"><a class="vc-dik" href="#graha/ketu"><span class="glyph" style="--h:${G.ketu.hue}">${G.ketu.gl}</span> Ketu ji</a></div>
@@ -653,13 +657,18 @@ function jukeList(){
     if (typeof x !== "object" || !x.yt || JUKE_SKIP.has(x.yt)) return;
     (by[x.yt] = by[x.yt] || {yt:x.yt, t:x.t.replace(/ — for strength$/, ""), by:x.by, start:x.start, dur:x.dur, g:[]}).g.push(g.id);
   })));
+  const add = (yt, t, by_, dur, gs) => { if (!yt || JUKE_SKIP.has(yt)) return; const it = by[yt] = by[yt] || {yt, t, by:by_, dur, g:[]}; gs.forEach(g => { if (!it.g.includes(g)) it.g.push(g); }); };
+  /* the Vaastu page: the Vedic chants of the Dikpalas, the Kaal Chakra prayers and the kavachams */
+  DIK.forEach(d => d[7].forEach(([yt, t, dur]) => add(yt, t, GH, dur, [d[3], d[4]])));
+  Object.entries(GRAHA_PRAYER).forEach(([g, kp]) => kp[1].forEach(([yt, t, by_]) => add(yt, t, by_, "", [g])));
+  KAVACH.forEach(h => h.rec && add(h.rec, "Sri " + h.t, "Geethanjali", "", h.p));
   JUKE = [Object.assign({}, NAVA_STOTRAM, {g:GRAHAS.map(g => g.id)})].concat(Object.values(by));
   return JUKE;
 }
 const jukeGlyphs = it => it.g.length === 9 ? `<span class="jk-all">All nine</span>` : it.g.map(id => `<span class="glyph" style="--h:${G[id].hue}" title="${esc(first(G[id].n))}">${G[id].gl}</span>`).join("");
 V.jukebox = () => { setTitle("Jukebox");
   const L = jukeList();
-  return pagehead("Jukebox","Jukebox",`Stotrams, ashtakams and devotional songs from across the site — ${L.length} recordings to listen to with attention. Choose by graha, or let the jukebox choose for you.`) +
+  return pagehead("Jukebox","Jukebox",`Stotrams, ashtakams, devotional songs, Vedic chants and kavachams from across the site — ${L.length} recordings to listen to with attention. Choose by graha, or let the jukebox choose for you.`) +
   `<section class="jk-stage" aria-label="Now playing">
      <div class="jk-screen" id="jk-screen"></div>
      <div class="jk-now">
@@ -770,7 +779,9 @@ function route(){
   hydrate(main);
   /* #special/papa or #graha/surya/tapas jump to that part of the page */
   const target = v === "graha" ? b : v === "daily" ? (a || "daily") : a, el = target && document.getElementById(target);
-  if (el) { el.scrollIntoView(); window.scrollBy(0, -(($(".mast") || {}).offsetHeight || 110) - 16); } else window.scrollTo(0,0);
+  const jump = () => { el.scrollIntoView(); window.scrollBy(0, -(($(".mast") || {}).offsetHeight || 110) - 16); };
+  /* again once the Devanagari has been added above the target, which pushes it down */
+  if (el) { jump(); requestAnimationFrame(() => requestAnimationFrame(jump)); setTimeout(jump, 350); } else window.scrollTo(0,0);
   $("#navt").checked = false;
 }
 /* after the Devanagari pass: Roman lines of shlokas in plain spelling */
