@@ -583,7 +583,7 @@ function wname(x, y, s, w, max){
 }
 /* o: {label, sel, rings, cell(code) → {name, cls, tag, inner, outer}} */
 function wheel(o){
-  const R0 = 62, R3 = 234, R1 = o.rings ? 104 : R0, R2 = o.rings ? 192 : R3, rc = o.rings ? 150 : 152;
+  const R0 = o.centre ? 84 : 62, R3 = 234, R1 = o.rings ? 104 : R0, R2 = o.rings ? 192 : R3, rc = o.rings ? 150 : 160;
   return `<svg class="wheel" viewBox="-240 -240 480 480" role="group" aria-label="${esc(o.label)}">
     <defs><pattern id="w-hatch" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="9" height="9" class="wh-a"/><rect width="3.5" height="9" class="wh-b"/></pattern></defs>
     ${W_ORDER.map(k => { const a = W_ANG[k], c = o.cell(k), on = o.sel === k, [x, y] = wxy(rc, a), w = Math.abs(a) === 0 || Math.abs(a) === 180 ? 0.9 * (R2 - R1) : 0.7 * rc;
@@ -592,7 +592,7 @@ function wheel(o){
         ${o.rings ? wedge(a, R0, R1, "wr wr-in") + wedge(a, R2, R3, "wr wr-out") : ""}${wedge(a, R1, R2, "wr wr-main")}
         ${o.rings ? gl(c.inner, (R0 + R1) / 2) + gl(c.outer, (R2 + R3) / 2) : ""}
         <text class="wd" x="${x}" y="${(y - 22).toFixed(1)}">${esc(c.tag || k)}</text>${wname(x, y + 8, c.name, w, 23)}</g>`; }).join("")}
-    <a class="wcentre" href="#graha/ketu" aria-label="Ketu ji — at the centre, without a direction"><circle r="${R0 - 3}"/><text class="wc-gl" y="-10" style="fill:${G.ketu.hue}">${G.ketu.gl}</text><text class="wc-nm" y="17">Ketu ji</text></a>
+    ${o.centre ? `<g class="wcentre wc-updn"><circle r="${R0 - 3}"/>${o.centre.map(([lab, nm], n) => { const y = o.centre.length === 1 ? 0 : (n ? 24 : -24), fs = Math.min(17, 138 / (Math.max(4, nm.length) * .55)).toFixed(1); return `<text class="wc-lab" y="${y - 14}">${lab}</text><text class="wc-nm" y="${y + 6}" style="font-size:${fs}px">${esc(nm)}</text>`; }).join("")}</g>` : `<a class="wcentre" href="#graha/ketu" aria-label="Ketu ji — at the centre, without a direction"><circle r="${R0 - 3}"/><text class="wc-gl" y="-10" style="fill:${G.ketu.hue}">${G.ketu.gl}</text><text class="wc-nm" y="17">Ketu ji</text></a>`}
   </svg>`;
 }
 const vState = {dir:"NE", tab:"chant"};
@@ -660,8 +660,7 @@ function bindKavach(){
      <div class="kv-wrap">
        <ol class="kv-list">${L.map(x => `<li><button type="button" data-h="${x.id}" aria-current="${x.id === h.id}"><b>${esc(x.t)}</b><span class="kv-cov${x.full ? " full" : ""}">${esc(x.cov)}</span><span class="kv-g">${glyphs(x)}</span></button></li>`).join("")}</ol>
        <div class="kv-main">
-         <div class="kv-wheel">${wheel({label:"Protectors of " + h.t, sel:kvState.dir, cell: k => { const e = h.d[k], dd = KV_DIRS.find(x => x && x[0] === k); return {name: e ? plain(e[0]) : "not named", cls: "w-" + (e ? e[2] : "none"), tag: h.rel ? dd[2] : k}; }})}</div>
-         ${h.d.UP || h.d.DN ? `<p class="kv-updn">${h.d.UP ? `<span><span class="label">Above</span> ${esc(plain(h.d.UP[0]))}</span>` : ""}${h.d.DN ? `<span><span class="label">Below</span> ${esc(plain(h.d.DN[0]))}</span>` : ""}</p>` : ""}
+         <div class="kv-wheel">${wheel({label:"Protectors of " + h.t, sel:kvState.dir, centre: [h.d.UP && ["Above", plain(h.d.UP[0])], h.d.DN && ["Below", plain(h.d.DN[0])]].filter(Boolean).concat(h.d.UP || h.d.DN ? [] : [["", "—"]]), cell: k => { const e = h.d[k], dd = KV_DIRS.find(x => x && x[0] === k); return {name: e ? plain(e[0]) : "not named", cls: "w-" + (e ? e[2] : "none"), tag: h.rel ? dd[2] : k}; }})}</div>
          <p class="kv-key"><span><span class="kk kc-c"></span>Confirmed in a source</span><span><span class="kk kc-t"></span>From an English translation</span><span><span class="kk kc-m"></span>From memory — not confirmed</span><span><span class="kk kc-none"></span>Not named</span></p>
          ${h.all ? `<p class="kv-allround"><span class="label">All around</span>${esc(plain(h.all[0]))} — ${esc(h.all[1])}</p>` : ""}
          <h3 class="kv-title">${esc(h.t)}</h3>
