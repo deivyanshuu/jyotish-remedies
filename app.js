@@ -574,7 +574,7 @@ V.vaastu = () => { setTitle("Vaastu and Kaal Chakra");
   return pagehead("Vaastu","Vaastu remedies and Kaal Chakra prayers","Each of the eight directions has its Dikpala, its guardian deity, and a graha. In Vaastu the grahas rule the directions in one order; in the Kaal Chakra, in another. Pray to the Dikpala of a direction with its Vedic chant.") +
   sec("The eight directions", "Each square: the direction, its Dikpala, and two grahas — first the Vaastu graha, then the Kaal Chakra graha. Choose a direction for its chant.", `<div class="vgrid" role="group" aria-label="The eight directions">
      ${cell("NW")}${cell("N")}${cell("NE")}${cell("W")}
-     <div class="vc vc-mid"><span class="label">Above</span><span class="vc-dik">Hrishikesha</span><span class="label" style="margin-top:var(--s3)">Below</span><span class="vc-dik">Vayu-vahana</span><span class="muted small">Varaha Kavacham</span></div>
+     <div class="vc vc-mid"><a class="vc-dik" href="#graha/ketu"><span class="glyph" style="--h:${G.ketu.hue}">${G.ketu.gl}</span> Ketu ji</a></div>
      ${cell("E")}${cell("SW")}${cell("S")}${cell("SE")}</div>
      <div class="table" style="margin-top:var(--s6)"><table class="cards"><thead><tr><th>Direction</th><th>Dikpala</th><th>Vaastu graha</th><th>Kaal Chakra graha</th></tr></thead><tbody>
      ${DIK.map(d => `<tr><td><b>${d[1]}</b></td><td data-l="Dikpala">${d[2]}</td><td data-l="Vaastu graha">${lord(d[3])}</td><td data-l="Kaal Chakra graha">${lord(d[4])}</td></tr>`).join("")}</tbody></table></div>`, "directions") +
