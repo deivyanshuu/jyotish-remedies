@@ -162,6 +162,42 @@ a.vc:hover{background:var(--paper-2)} a.vc:hover .vc-dik{color:var(--accent)}
 .dikul li::before{content:"";position:absolute;left:0;top:.8em;width:10px;height:1px;background:var(--rule-strong)}
 .dikpart > p:not(.label){max-width:var(--measure)}
 @media (max-width:560px){ .dikpart{margin-left:0} }
+/* ---------- kavachams of the directions ---------- */
+.kvlinks{display:flex;flex-wrap:wrap;gap:var(--s1) var(--s4);align-items:baseline;margin:var(--s4) 0 0}
+.kvlinks .label{width:100%;margin-bottom:var(--s1)}
+.kvlinks a{font:500 1.02rem/1.4 var(--display)}
+.kv-wrap{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:var(--s6);margin:var(--s5) 0 var(--s7)}
+.kv-list{list-style:none;margin:0;padding:0;max-height:760px;overflow-y:auto;border-top:1px solid var(--rule)}
+.kv-list button{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--rule);padding:var(--s3) var(--s3) var(--s3) var(--s3);color:var(--ink);font:inherit;cursor:pointer;border-left:3px solid transparent}
+.kv-list button:hover{background:var(--paper-2)}
+.kv-list button[aria-current="true"]{border-left-color:var(--accent);background:var(--paper-2)}
+.kv-list b{display:block;font:500 1.12rem/1.25 var(--display)}
+.kv-cov{font-size:.8rem;color:var(--muted);margin-right:var(--s2)}
+.kv-cov.full{color:var(--good)}
+.kv-g .glyph{font-size:.95rem;margin-right:2px}
+.kgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;background:var(--rule);border:1px solid var(--rule)}
+.kc{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:116px;padding:var(--s3);background:var(--paper);text-align:center;font:inherit;color:var(--ink);border:0;cursor:pointer;position:relative}
+.kc b{font:500 1.12rem/1.2 var(--display)}
+.kc .kc-dir{font:600 .68rem/1 var(--text);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.kc .kc-mean{font-size:.78rem;color:var(--muted);line-height:1.3}
+.kc-c{box-shadow:inset 0 0 0 2px color-mix(in oklab, var(--accent) 55%, transparent);background:color-mix(in oklab, var(--accent) 7%, var(--paper))}
+.kc-t{box-shadow:inset 0 0 0 2px color-mix(in oklab, #d9822b 60%, transparent);background:color-mix(in oklab, #d9822b 8%, var(--paper))}
+.kc-m{outline:2px dashed var(--rule-strong);outline-offset:-6px} .kk.kc-m{outline-offset:-2px}
+.kc-none{background:repeating-linear-gradient(45deg,var(--paper) 0 6px,var(--paper-2) 6px 12px);color:var(--muted)}
+.kc.on{box-shadow:inset 0 0 0 3px var(--ink)}
+.kc:hover b{color:var(--accent)}
+.kc-mid{cursor:default;background:var(--paper-2)}
+.kv-key{display:flex;flex-wrap:wrap;gap:var(--s1) var(--s4);align-items:center;font-size:.82rem;color:var(--muted);margin:var(--s3) 0 var(--s4)}
+.kv-key > span{white-space:nowrap}
+.kk{display:inline-block;width:16px;height:16px;vertical-align:-3px;margin-right:var(--s1);position:static;min-height:0;padding:0}
+.kv-allround{margin:0 0 var(--s4)} .kv-allround .label{display:inline;margin-right:var(--s2)}
+.kv-title{font:500 1.8rem/1.15 var(--display);margin:var(--s4) 0 var(--s1)}
+.kv-note{max-width:var(--measure);color:var(--ink-2)}
+.kv-cmp{border-top:2px solid var(--ink);padding-top:var(--s5)}
+.kv-cmp h3{font:500 1.6rem/1.2 var(--display);margin:0 0 var(--s1)}
+.kv-row{cursor:pointer} .kv-row:hover td{background:var(--paper-2)}
+@media (max-width:860px){ .kv-wrap{grid-template-columns:1fr} .kv-list{max-height:320px} }
+@media (max-width:480px){ .kc{min-height:96px;padding:var(--s2)} .kc b{font-size:.98rem} .kc .kc-mean{display:none} }
 /* ---------- jukebox ---------- */
 .jk-stage{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:var(--s6);align-items:center;padding:var(--s6) 0;border-top:2px solid var(--ink);border-bottom:1px solid var(--rule);margin-bottom:var(--s6)}
 .ph + .jk-stage{border-top:0;padding-top:0}
@@ -562,6 +598,7 @@ footer{max-width:var(--wrap);margin:0 auto;padding:var(--s6) var(--s5) var(--s7)
 <script src="remedies.js"></script>
 <script src="profiles.js"></script>
 <script src="deities.js"></script>
+<script src="kavach.js"></script>
 <script src="app.js"></script>
 <script src="translit.js"></script>
 <!-- Visit count (hits.sh, no account, no cookies): adds 1 each time the live site is opened. Not counted on localhost.

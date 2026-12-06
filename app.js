@@ -587,15 +587,60 @@ V.vaastu = () => { setTitle("Vaastu and Kaal Chakra");
           <p class="muted small">All of ${esc(first(vg.n))}'s remedies — lifestyle, what to keep and to donate, tirtha and tapas — are on <a href="#graha/${vg.id}/remedies">${esc(first(vg.n))}'s page</a>.</p></div>
         <div class="dikpart"><p class="label">Kaal Chakra prayer — ${esc(first(kg.n))}</p>${verse(kg.stotra, kg.meaning, kg.hue, "Navagraha Stotram")}
           <p>Pray to <b>${kp[0]}</b>, who presides over ${esc(first(kg.n))}, and to ${esc(kg.av)}, the Vishnu avatar of ${esc(first(kg.n))}.</p>
-          <div class="recs">${kp[1].map(([yt, title, by]) => rec({yt, title, by})).join("")}</div></div></li>`; }).join("")}</ol>`, "vaastu-remedies") +
-  sec("For every direction, above and below — the Varaha Kavacham", "Lord Varaha guards every direction, and above and below. Verses 28 and 29 of the Varaha Kavacham.", PREP("Before reciting") +
-     verse("varāhaḥ pūrvataḥ pātu dakṣiṇe daṇḍakāntakaḥ | hiraṇyākṣaharaḥ pātu paścime gadāyudhaḥ", "May Varaha protect the east; the destroyer of the terrible ones, the south; may the slayer of Hiranyaksha, bearing the mace, protect the west.", "", "Verse 28") +
-     verse("uttare bhūmihṛt pātu adhastād vāyuvāhanaḥ | ūrdhvaṃ pātu hṛṣīkeśo digvidikṣu gadādharaḥ", "May he who lifted the earth protect the north; he who rides the wind, below; may Hrishikesha protect above; and the bearer of the mace, every direction and every point between.", "", "Verse 29") +
-     `<div class="table" style="margin:var(--s6) 0"><table class="cards"><thead><tr><th>Where</th><th>Protected by</th></tr></thead><tbody>
-       ${[["East","Varaha"],["South","Dandakantaka — the end of the terrible ones"],["West","Hiranyaksha-hara — the slayer of Hiranyaksha, bearing the mace"],["North","Bhumi-hrit — he who lifted the earth"],["South-east, south-west, north-west, north-east","Gadadhara — the bearer of the mace, in every direction and every point between"],["Above","Hrishikesha"],["Below","Vayu-vahana — he who rides the wind"]].map(([w, b]) => `<tr><td><b>${w}</b></td><td data-l="Protected by">${b}</td></tr>`).join("")}</tbody></table></div>
-     <div class="recs">${rec({yt:"H7FNxsTZ8OE", title:"Sri Varaha Kavacham", by:"Geethanjali"})}</div>
-     <p class="note">Translation of the Varaha Kavacham by P. R. Ramachander.</p>`, "kaal-chakra");
+          <div class="recs">${kp[1].map(([yt, title, by]) => rec({yt, title, by})).join("")}</div>
+          ${KAVACH.some(h => h.p.includes(kg.id)) ? `<p class="kvlinks"><span class="label">Kavachams for ${esc(first(kg.n))}</span>${KAVACH.filter(h => h.p.includes(kg.id)).map(h => `<a href="#vaastu/kavachams" data-kv="${h.id}" data-kg="${kg.id}">${esc(h.t)}</a>`).join("")}</p>` : ""}</div></li>`; }).join("")}</ol>`, "vaastu-remedies") +
+  sec("Kavachams of the directions", "Kavachams and stotrams that place a protector in each direction around the one who recites. Choose a graha, then a hymn, to see who guards each direction; choose a direction to compare it across every hymn.", PREP("Before reciting") + `<div id="kv"></div>`, "kavachams");
 };
+
+/* the kavacham viewer: a compass of protectors for the chosen hymn, and one direction across every hymn */
+const KV_DIRS = [["NW","North-west","Corner"],["N","North","Front"],["NE","North-east","Corner"],["W","West","Left"],null,["E","East","Right"],["SW","South-west","Corner"],["S","South","Back"],["SE","South-east","Corner"]];
+const KV_ALL = [["E","East"],["SE","South-east"],["S","South"],["SW","South-west"],["W","West"],["NW","North-west"],["N","North"],["NE","North-east"],["UP","Above"],["DN","Below"]];
+const KV_DIK = {E:"Indra",SE:"Agni",S:"Yama",SW:"Nirriti",W:"Varuna",NW:"Vayu",N:"Kubera",NE:"Ishana",UP:"Brahma",DN:"Ananta"};
+const KV_SURE = {c:"Confirmed in a source", t:"From an English translation", m:"From memory — not confirmed"};
+const kvState = {g:"", h:"devi", dir:"E"};
+function bindKavach(){
+  const box = $("#kv"); if (!box) return;
+  const shown = () => kvState.g ? KAVACH.filter(h => h.p.includes(kvState.g)) : KAVACH;
+  const cur = () => KAVACH.find(h => h.id === kvState.h);
+  const glyphs = h => h.p.map(id => `<span class="glyph" style="--h:${G[id].hue}" title="${esc(first(G[id].n))}">${G[id].gl}</span>`).join("");
+  const cell = (h, d) => { if (!d) { const up = h.d.UP, dn = h.d.DN;
+      return `<div class="kc kc-mid"><span class="label">Above</span><b>${up ? esc(plain(up[0])) : "—"}</b><span class="label" style="margin-top:var(--s2)">Below</span><b>${dn ? esc(plain(dn[0])) : "—"}</b></div>`; }
+    const e = h.d[d[0]];
+    return `<button type="button" class="kc kc-${e ? e[2] : "none"}${kvState.dir === d[0] ? " on" : ""}" data-k="${d[0]}" title="${e ? esc(KV_SURE[e[2]]) : "Not named"}"><span class="kc-dir">${h.rel ? d[2] : d[0]}</span><b>${e ? esc(plain(e[0])) : "not named"}</b>${e && e[1] ? `<span class="kc-mean">${esc(e[1])}</span>` : ""}</button>`; };
+  const draw = () => {
+    const L = shown(); if (!L.some(h => h.id === kvState.h)) kvState.h = (L[0] || KAVACH[0]).id;
+    const h = cur(), dname = KV_ALL.find(x => x[0] === kvState.dir)[1];
+    box.innerHTML = `<div class="jk-filter" role="group" aria-label="Choose by graha"><button type="button" data-g="" aria-pressed="${!kvState.g}">All</button>${GRAHAS.map(g => `<button type="button" data-g="${g.id}" aria-pressed="${kvState.g === g.id}" style="--h:${g.hue}"><span class="glyph">${g.gl}</span>${esc(first(g.n))}</button>`).join("")}</div>
+     <div class="kv-wrap">
+       <ol class="kv-list">${L.map(x => `<li><button type="button" data-h="${x.id}" aria-current="${x.id === h.id}"><b>${esc(x.t)}</b><span class="kv-cov${x.full ? " full" : ""}">${esc(x.cov)}</span><span class="kv-g">${glyphs(x)}</span></button></li>`).join("")}</ol>
+       <div class="kv-main">
+         <div class="kgrid" role="group" aria-label="Protectors of ${esc(h.t)}">${KV_DIRS.map(d => cell(h, d)).join("")}</div>
+         <p class="kv-key"><span><span class="kk kc-c"></span>Confirmed in a source</span><span><span class="kk kc-t"></span>From an English translation</span><span><span class="kk kc-m"></span>From memory — not confirmed</span><span><span class="kk kc-none"></span>Not named</span></p>
+         ${h.all ? `<p class="kv-allround"><span class="label">All around</span>${esc(plain(h.all[0]))} — ${esc(h.all[1])}</p>` : ""}
+         <h3 class="kv-title">${esc(h.t)}</h3>
+         <p class="muted small" style="margin:0 0 var(--s3)">${esc(h.src)}${h.sa ? " · " + esc(h.sa) : ""} · ${glyphs(h)}</p>
+         ${h.note ? `<p class="kv-note">${esc(h.note)}</p>` : ""}
+         ${h.v ? verse(h.v, "", "", "The verse") : ""}
+         ${h.rec ? `<div class="recs">${rec({yt:h.rec, title:"Sri " + h.t, by:"Geethanjali"})}</div>` : ""}
+         <div class="table"><table class="cards"><thead><tr><th>${h.rel ? "Side" : "Direction"}</th><th>Protector</th><th>Meaning</th><th>How sure</th></tr></thead><tbody>
+           ${KV_ALL.filter(([k]) => h.d[k]).map(([k, nm]) => { const e = h.d[k], dd = KV_DIRS.find(x => x && x[0] === k); return `<tr><td>${h.rel && dd ? dd[2] : nm}</td><td data-l="Protector"><b>${esc(plain(e[0]))}</b></td><td data-l="Meaning">${esc(e[1])}</td><td data-l="How sure" class="muted small">${KV_SURE[e[2]]}</td></tr>`; }).join("")}</tbody></table></div>
+       </div>
+     </div>
+     <div class="kv-cmp"><h3>Who guards the ${dname.toLowerCase()} in every hymn</h3>
+       <p class="muted small">Its Vedic guardian is ${KV_DIK[kvState.dir]}.${kvState.g ? ` Showing hymns linked to ${esc(first(G[kvState.g].n))}.` : ""} Choose a row to open that hymn.</p>
+       <div class="jk-filter" role="group" aria-label="Choose a direction">${KV_ALL.map(([k, nm]) => `<button type="button" data-d="${k}" aria-pressed="${kvState.dir === k}">${nm}</button>`).join("")}</div>
+       <div class="table"><table class="cards"><thead><tr><th>Hymn</th><th>Protector</th><th>Meaning</th><th>How sure</th></tr></thead><tbody>
+         ${L.map(x => { const e = x.d[kvState.dir]; return `<tr class="kv-row" data-h="${x.id}"><td>${esc(x.t)}${x.rel ? ' <span class="muted small">(body sides)</span>' : ""}</td><td data-l="Protector">${e ? `<b>${esc(plain(e[0]))}</b>` : '<span class="muted">not named</span>'}</td><td data-l="Meaning">${e ? esc(e[1]) : ""}</td><td data-l="How sure" class="muted small">${e ? KV_SURE[e[2]] : ""}</td></tr>`; }).join("")}</tbody></table></div></div>`;
+    hydrate(box); if (window.AUTOLINK) window.AUTOLINK(box);
+    $$("[data-g]", box).forEach(b => b.onclick = () => { kvState.g = b.dataset.g; draw(); });
+    $$(".kv-list [data-h]", box).forEach(b => b.onclick = () => { kvState.h = b.dataset.h; draw(); });
+    $$(".kc[data-k]", box).forEach(b => b.onclick = () => { kvState.dir = b.dataset.k; draw(); });
+    $$("[data-d]", box).forEach(b => b.onclick = () => { kvState.dir = b.dataset.d; draw(); });
+    $$(".kv-row", box).forEach(r => r.onclick = () => { kvState.h = r.dataset.h; draw(); $(".kgrid", box).scrollIntoView({behavior:"smooth", block:"center"}); });
+  };
+  $$("[data-kv]").forEach(a => a.onclick = e => { e.preventDefault(); kvState.g = a.dataset.kg; kvState.h = a.dataset.kv; draw(); box.scrollIntoView({behavior:"smooth", block:"start"}); });
+  draw();
+}
 
 /* ---------------- Jukebox: the melodic recordings of the whole site ---------------- */
 /* left out: Vedic chanting and recitation, rituals, and the Kaal Bhairav Ashtakam (a cautioned remedy) */
@@ -704,6 +749,7 @@ const BIND = {
   badhaka: () => { $$('input[name="bfrom"]').forEach(r => r.onchange = () => { const st = store.get("badhaka", {}); st.from = r.value; store.set("badhaka", st); renderBadhaka(); }); renderBadhaka(); },
   special: bindTapas,
   jukebox: bindJukebox,
+  vaastu: bindKavach,
   maraka: () => { const s = $("#m-lagna"); if (s){ s.onchange = renderMaraka; renderMaraka(); } }
 };
 function route(){
