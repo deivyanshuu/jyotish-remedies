@@ -539,6 +539,17 @@ V.mantras = () => { setTitle("Mantras");
 /* ---------------- Vaastu remedies and Kaal Chakra prayers ---------------- */
 /* direction, Dikpala, Vaastu graha (inner ring), Kaal Chakra graha (outer ring), Vedic verse for the Dikpala, its meaning, Ghanapati recordings, Varaha Kavacham protector */
 const GH = "The Ghanapati";
+/* the prayer of each graha: its presiding deity (from your list of Ishta Devatas and Avatars presiding over each graha), its Vishnu avatar, and stotrams already on the site */
+const GRAHA_PRAYER = {
+ surya:  ["Mahadev", [["O00BFBR6hoM","Aditya Hridayam","Shubha Mudgal"],["QvUF4LkmwKo","Shiva Tandava Stotram","Pt. Hari Nath"]]],
+ chandra:["Ma Gauri", [["xJ_CqmL9MY8","Saundarya Lahari","T. S. Ranganathan"],["grMQQPl-W4k","Shivananda Lahari — Part 1","Bombay Sisters"]]],
+ mangala:["Kartikeya Swami and Hanuman ji", [["SeVV9D8ktvA","Subrahmanya Bhujangam","Sooryagayathri"],["BLlTFapgvOo","Hanuman Chalisa","Rasraj Ji Maharaj"]]],
+ budha:  ["Bhagwan Vishnu", [["ATflA6WOy0I","Vishnu Sahasranama","M. S. Subbulakshmi"],["4yt_nVcZulY","Gajendra Moksha Stotram","Braja Beats"]]],
+ guru:   ["Gurudev", [["nmeNd9PFqaA","Guru Paduka Stotram","Seven"],["A5ysmvija8g","Dakshinamurthy Stotram",""]]],
+ shukra: ["Maha Lakshmi", [["CuLuqS2ad64","Mahalakshmi Ashtakam — Namastestu Mahamaye","Bhanumathi Narasimhan · Art of Living"],["ET8aS4KBerg","Ashtalakshmi Stotram","Kuldeep M Pai"]]],
+ shani:  ["Ma Chandi", [["ygMMEyB73Xs","Durga Saptashati Parayanam — Chandi Path","Vaidic Dharma Sansthan · VDS"],["XKx4M9W8oSs","Mahishasura Mardini","Anandmurti Gurumaa"]]],
+ rahu:   ["Kaala Bhairava", [["H7FNxsTZ8OE","Sri Varaha Kavacham — Rahu's avatar, Varaha","Geethanjali"],["DWyDQQbhHPo","Ugram Viram Mahavishnum — Ugra Narasimha","ISKCON Bangalore"]]]
+};
 const DIK = [
  ["E","East","Indra","surya","surya","indro jyeṣṭhām anu nakṣatram eti","Indra moves with the Jyeshtha nakshatra (Nakshatra Suktam).",
    [["rsb17JyE8Gk","Jyeshtha Nakshatra mantra — to Indra","7 min"],["4VnLaJQODvY","Yajnena Gaatum — invoking Indra, Rig Veda","5 min"]],"Varaha"],
@@ -567,10 +578,17 @@ V.vaastu = () => { setTitle("Vaastu and Kaal Chakra");
      ${cell("E")}${cell("SW")}${cell("S")}${cell("SE")}</div>
      <div class="table" style="margin-top:var(--s6)"><table class="cards"><thead><tr><th>Direction</th><th>Dikpala</th><th>Vaastu graha</th><th>Kaal Chakra graha</th></tr></thead><tbody>
      ${DIK.map(d => `<tr><td><b>${d[1]}</b></td><td data-l="Dikpala">${d[2]}</td><td data-l="Vaastu graha">${lord(d[3])}</td><td data-l="Kaal Chakra graha">${lord(d[4])}</td></tr>`).join("")}</tbody></table></div>`, "directions") +
-  sec("Vaastu remedies — the Dikpala of each direction", "For a direction, chant the Vedic verse of its Dikpala, or listen to it with attention. Recordings by The Ghanapati.", PREP("Before chanting or listening") +
-     `<ol class="diklist">${DIK.map(d => `<li id="dik-${d[0].toLowerCase()}"><header><span class="vc-dir">${d[0]}</span><div><h3>${d[2]}</h3><p class="muted">${d[1]} · Vaastu: ${lord(d[3])} · Kaal Chakra: ${lord(d[4])}</p></div></header>
-        ${verse(d[5], d[6])}<div class="recs">${d[7].map(([yt, title, dur]) => rec({yt, title, by:GH, dur})).join("")}</div></li>`).join("")}</ol>`, "vaastu-remedies") +
-  sec("Kaal Chakra prayers — the Varaha Kavacham", "Lord Varaha guards every direction, and above and below. Verses 28 and 29 of the Varaha Kavacham.", PREP("Before reciting") +
+  sec("Direction by direction", "For each direction: the Vedic chant of its Dikpala; the remedies of its Vaastu graha; and the prayer to its Kaal Chakra graha — the graha's verse of the Navagraha Stotram, its presiding deity, and its Vishnu avatar.", PREP("Before chanting or listening") +
+     `<ol class="diklist">${DIK.map(d => { const vg = G[d[3]], kg = G[d[4]], kp = GRAHA_PRAYER[d[4]];
+       return `<li id="dik-${d[0].toLowerCase()}"><header><span class="vc-dir">${d[0]}</span><div><h3>${d[1]}</h3><p class="muted">Dikpala ${d[2]} · Vaastu ${lord(d[3])} · Kaal Chakra ${lord(d[4])}</p></div></header>
+        <div class="dikpart"><p class="label">The Dikpala — ${d[2]}</p>${verse(d[5], d[6])}<div class="recs">${d[7].map(([yt, title, dur]) => rec({yt, title, by:GH, dur})).join("")}</div></div>
+        <div class="dikpart"><p class="label">Vaastu remedy — ${esc(first(vg.n))}</p><p>The ${d[1].toLowerCase()} is ruled by ${lord(d[3])} in Vaastu. To increase auspiciousness:</p>
+          <ul class="dikul">${(REMEDIES[vg.id].auspicious || []).map(x => `<li>${linkify(x)}</li>`).join("")}</ul>
+          <p class="muted small">All of ${esc(first(vg.n))}'s remedies — lifestyle, what to keep and to donate, tirtha and tapas — are on <a href="#graha/${vg.id}/remedies">${esc(first(vg.n))}'s page</a>.</p></div>
+        <div class="dikpart"><p class="label">Kaal Chakra prayer — ${esc(first(kg.n))}</p>${verse(kg.stotra, kg.meaning, kg.hue, "Navagraha Stotram")}
+          <p>Pray to <b>${kp[0]}</b>, who presides over ${esc(first(kg.n))}, and to ${esc(kg.av)}, the Vishnu avatar of ${esc(first(kg.n))}.</p>
+          <div class="recs">${kp[1].map(([yt, title, by]) => rec({yt, title, by})).join("")}</div></div></li>`; }).join("")}</ol>`, "vaastu-remedies") +
+  sec("For every direction, above and below — the Varaha Kavacham", "Lord Varaha guards every direction, and above and below. Verses 28 and 29 of the Varaha Kavacham.", PREP("Before reciting") +
      verse("varāhaḥ pūrvataḥ pātu dakṣiṇe daṇḍakāntakaḥ | hiraṇyākṣaharaḥ pātu paścime gadāyudhaḥ", "May Varaha protect the east; the destroyer of the terrible ones, the south; may the slayer of Hiranyaksha, bearing the mace, protect the west.", "", "Verse 28") +
      verse("uttare bhūmihṛt pātu adhastād vāyuvāhanaḥ | ūrdhvaṃ pātu hṛṣīkeśo digvidikṣu gadādharaḥ", "May he who lifted the earth protect the north; he who rides the wind, below; may Hrishikesha protect above; and the bearer of the mace, every direction and every point between.", "", "Verse 29") +
      `<div class="table" style="margin:var(--s6) 0"><table class="cards"><thead><tr><th>Where</th><th>Protected by</th></tr></thead><tbody>

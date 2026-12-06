@@ -155,6 +155,13 @@ a.vc:hover{background:var(--paper-2)} a.vc:hover .vc-dik{color:var(--accent)}
 .diklist header .vc-dir{min-width:2.4rem;font-size:.85rem}
 .diklist header h3{font-size:1.6rem}
 .diklist header p{margin:var(--s1) 0 0;font-size:.92rem}
+.dikpart{margin:var(--s5) 0 0 calc(2.4rem + var(--s4));padding-top:var(--s4);border-top:1px dashed var(--rule)}
+.dikpart > .label{margin-bottom:var(--s3)}
+.dikul{list-style:none;margin:0 0 var(--s3);padding:0;max-width:var(--measure)}
+.dikul li{position:relative;padding:2px 0 2px var(--s5)}
+.dikul li::before{content:"";position:absolute;left:0;top:.8em;width:10px;height:1px;background:var(--rule-strong)}
+.dikpart > p:not(.label){max-width:var(--measure)}
+@media (max-width:560px){ .dikpart{margin-left:0} }
 /* ---------- jukebox ---------- */
 .jk-stage{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:var(--s6);align-items:center;padding:var(--s6) 0;border-top:2px solid var(--ink);border-bottom:1px solid var(--rule);margin-bottom:var(--s6)}
 .ph + .jk-stage{border-top:0;padding-top:0}
