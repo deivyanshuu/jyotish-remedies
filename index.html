@@ -148,6 +148,47 @@ a.vc:hover{background:var(--paper-2)} a.vc:hover .vc-dik{color:var(--accent)}
 .vc-g{display:flex;gap:var(--s3);font:400 1.15rem/1 var(--display);margin-top:var(--s1)}
 .vc-g span:first-child{color:var(--ink)} .vc-g span:last-child{color:var(--accent)}
 .vc-mid{background:var(--paper-2)}
+.sec.sec-wide{grid-template-columns:1fr} .sec-wide > header{max-width:var(--measure)}
+.vwrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:var(--s7);align-items:start}
+.vwheel{position:sticky;top:calc(var(--mast-h,110px) + var(--s4))}
+.wheel{display:block;width:100%;max-width:520px;height:auto;margin:0 auto;overflow:visible;font-family:var(--display)}
+.wr{stroke:var(--rule-strong);stroke-width:1;transition:fill .15s}
+.wr-main{fill:var(--paper)} .wr-in,.wr-out{fill:var(--paper-2)}
+.ws{cursor:pointer;outline:none}
+.ws:hover .wr-main,.ws:focus-visible .wr-main{fill:color-mix(in oklab, var(--accent) 10%, var(--paper))}
+.ws.on .wr-main{fill:color-mix(in oklab, var(--accent) 22%, var(--paper))}
+.ws.on .wr{stroke:var(--ink);stroke-width:2}
+.ws:focus-visible .wr-main{stroke:var(--accent);stroke-width:2.5}
+.ws text{text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.wn{fill:var(--ink);font-weight:500}
+.wd{fill:var(--muted);font:600 13px var(--text);letter-spacing:.14em;text-transform:uppercase}
+.wg{font-size:26px}
+.ws.on .wn{font-weight:700}
+.wcentre circle{fill:var(--paper-2);stroke:var(--ink);stroke-width:1.5}
+.wcentre text{text-anchor:middle;dominant-baseline:central}
+.wc-gl{font-size:30px} .wc-nm{font-size:20px;fill:var(--ink);font-weight:600}
+.wcentre:hover circle{fill:color-mix(in oklab, var(--accent) 12%, var(--paper))}
+.w-c .wr-main{fill:color-mix(in oklab, var(--good) 18%, var(--paper))}
+.w-t .wr-main{fill:color-mix(in oklab, #d9822b 18%, var(--paper))}
+.w-m .wr-main{stroke-dasharray:5 4}
+.w-none .wr-main{fill:url(#w-hatch)} .w-none .wn{fill:var(--muted);font-style:italic}
+.wh-a{fill:var(--paper)} .wh-b{fill:var(--paper-2)}
+.ws.on.w-c .wr-main,.ws.on.w-t .wr-main,.ws.on.w-none .wr-main{fill:color-mix(in oklab, var(--accent) 22%, var(--paper))}
+.wkey{display:flex;flex-wrap:wrap;justify-content:center;gap:var(--s1) var(--s5);font-size:.85rem;color:var(--muted);margin:var(--s4) 0 0}
+.wkey b{color:var(--ink);font-weight:600;margin-right:var(--s1)}
+.vp-back{display:none;background:none;border:0;padding:0 0 var(--s4);min-height:44px;font:500 .95rem/1 var(--text);color:var(--accent);cursor:pointer}
+.vp-head .label{margin-bottom:var(--s1)}
+.vp-head h3{font-size:2.2rem;margin-bottom:var(--s1)}
+.vp-head p.muted{margin:0}
+.vp-tabs{display:flex;flex-wrap:wrap;gap:0 var(--s5);border-bottom:1px solid var(--rule);margin:var(--s5) 0 var(--s5)}
+.vp-tabs button{background:none;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;padding:var(--s2) 0;min-height:44px;font:500 1.12rem/1.2 var(--display);color:var(--muted);cursor:pointer}
+.vp-tabs button:hover{color:var(--ink)}
+.vp-tabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--accent)}
+.vp-body > p{max-width:var(--measure)}
+.kv-wheel{max-width:520px}
+.kv-updn{display:flex;flex-wrap:wrap;gap:var(--s1) var(--s5);margin:var(--s3) 0 0}
+.kv-updn .label{display:inline;margin-right:var(--s1)}
+@media (max-width:860px){ .vp-back{display:block} .vwrap{grid-template-columns:1fr;gap:var(--s5)} .vwheel{position:static} .wheel,.kv-wheel{max-width:440px} .kv-wheel{margin:0 auto} }
 .vjump{display:grid;grid-template-columns:1fr 1fr;gap:var(--s4);margin:var(--s6) 0 var(--s7)}
 .vjump a{display:flex;flex-direction:column;gap:var(--s2);padding:var(--s5);border:1px solid var(--rule-strong);color:var(--ink);text-decoration:none;transition:border-color .15s}
 .vjump a b{font:500 1.5rem/1.15 var(--display,inherit)}
@@ -187,7 +228,7 @@ a.vc:hover{background:var(--paper-2)} a.vc:hover .vc-dik{color:var(--accent)}
 .kc b{font:500 1.12rem/1.2 var(--display)}
 .kc .kc-dir{font:600 .68rem/1 var(--text);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
 .kc .kc-mean{font-size:.78rem;color:var(--muted);line-height:1.3}
-.kc-c{box-shadow:inset 0 0 0 2px color-mix(in oklab, var(--accent) 55%, transparent);background:color-mix(in oklab, var(--accent) 7%, var(--paper))}
+.kc-c{box-shadow:inset 0 0 0 2px color-mix(in oklab, var(--good) 60%, transparent);background:color-mix(in oklab, var(--good) 18%, var(--paper))}
 .kc-t{box-shadow:inset 0 0 0 2px color-mix(in oklab, #d9822b 60%, transparent);background:color-mix(in oklab, #d9822b 8%, var(--paper))}
 .kc-m{outline:2px dashed var(--rule-strong);outline-offset:-6px} .kk.kc-m{outline-offset:-2px}
 .kc-none{background:repeating-linear-gradient(45deg,var(--paper) 0 6px,var(--paper-2) 6px 12px);color:var(--muted)}
@@ -203,7 +244,7 @@ a.vc:hover{background:var(--paper-2)} a.vc:hover .vc-dik{color:var(--accent)}
 .kv-cmp{border-top:2px solid var(--ink);padding-top:var(--s5)}
 .kv-cmp h3{font:500 1.6rem/1.2 var(--display);margin:0 0 var(--s1)}
 .kv-row{cursor:pointer} .kv-row:hover td{background:var(--paper-2)}
-@media (max-width:860px){ .kv-wrap{grid-template-columns:1fr} .kv-list{max-height:320px} }
+@media (max-width:860px){ .kv-wrap{grid-template-columns:1fr} .kv-list{max-height:250px} }
 @media (max-width:480px){ .kc{min-height:96px;padding:var(--s2)} .kc b{font-size:.98rem} .kc .kc-mean{display:none} }
 /* ---------- jukebox ---------- */
 .jk-stage{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:var(--s6);align-items:center;padding:var(--s6) 0;border-top:2px solid var(--ink);border-bottom:1px solid var(--rule);margin-bottom:var(--s6)}
@@ -601,13 +642,13 @@ footer{max-width:var(--wrap);margin:0 auto;padding:var(--s6) var(--s5) var(--s7)
   <button type="button" id="jump-bottom" class="jbtn" aria-label="Go to bottom" title="Go to bottom" hidden><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 </div>
 <footer>Jyotish Remedies — for study and personal practice. Photographs from Wikipedia and Wikimedia Commons; recordings open on YouTube.</footer>
-<script src="data.js"></script>
-<script src="remedies.js"></script>
-<script src="profiles.js"></script>
-<script src="deities.js"></script>
-<script src="kavach.js"></script>
-<script src="app.js"></script>
-<script src="translit.js"></script>
+<script src="data.js?v=20261206b"></script>
+<script src="remedies.js?v=20261206b"></script>
+<script src="profiles.js?v=20261206b"></script>
+<script src="deities.js?v=20261206b"></script>
+<script src="kavach.js?v=20261206b"></script>
+<script src="app.js?v=20261206b"></script>
+<script src="translit.js?v=20261206b"></script>
 <!-- Visit count (hits.sh, no account, no cookies): adds 1 each time the live site is opened. Not counted on localhost.
      To see the numbers, open https://hits.sh/deivyanshuu.github.io/jyotish-remedies.svg?view=today-total -->
 <script>

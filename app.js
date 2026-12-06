@@ -568,33 +568,79 @@ const DIK = [
  ["NE","North-east","Ishana","guru","rahu","īśānaḥ sarvavidyānām īśvaraḥ sarvabhūtānām","Ishana, lord of all knowledge, ruler of all beings (Mahanarayana Upanishad).",
    [["VvbotliFwdg","Shivopasana and Rudra mantras — Mahanarayana Upanishad","7 min"],["ImPjtHpK3b0","Ardra Nakshatra mantra — to Rudra","7 min"]],"Gadadhara"]
 ];
-V.vaastu = () => { setTitle("Vaastu and Kaal Chakra");
-  const cell = code => { const d = DIK.find(x => x[0] === code);
-    return `<a class="vc" href="#vaastu/dik-${code.toLowerCase()}"><span class="vc-dir">${code}</span><span class="vc-dik">${d[2]}</span><span class="vc-g"><span title="Vaastu">${G[d[3]].gl}</span><span title="Kaal Chakra">${G[d[4]].gl}</span></span></a>`; };
-  return pagehead("Vaastu","Vaastu remedies and Kaal Chakra prayers","Each of the eight directions has its Dikpala, its guardian deity, and a graha. In Vaastu the grahas rule the directions in one order; in the Kaal Chakra, in another. Pray to the Dikpala of a direction with its Vedic chant.") +
+/* the round compass of the eight directions: north at the top, Ketu ji at the centre */
+const W_ANG = {N:-90, NE:-45, E:0, SE:45, S:90, SW:135, W:180, NW:-135};
+const W_ORDER = ["E","SE","S","SW","W","NW","N","NE"];
+const W_NAME = {N:"North", NE:"North-east", E:"East", SE:"South-east", S:"South", SW:"South-west", W:"West", NW:"North-west"};
+const wxy = (r, a) => { const t = a * Math.PI / 180; return [+(r * Math.cos(t)).toFixed(1), +(r * Math.sin(t)).toFixed(1)]; };
+const wedge = (a, r1, r2, cls) => { const p = (r, b) => wxy(r, b).join(" ");
+  return `<path class="${cls}" d="M${p(r2, a - 22.5)} A${r2} ${r2} 0 0 1 ${p(r2, a + 22.5)} L${p(r1, a + 22.5)} A${r1} ${r1} 0 0 0 ${p(r1, a - 22.5)} Z"/>`; };
+/* a name in one or two lines, sized to the width it has */
+function wname(x, y, s, w, max){
+  let L = [s]; if (s.length > 11) { const cut = [...s.matchAll(/[ -]/g)].map(m => m.index).sort((a, b) => Math.abs(a - s.length / 2) - Math.abs(b - s.length / 2))[0]; if (cut) L = [s.slice(0, cut + (s[cut] === "-" ? 1 : 0)), s.slice(cut + 1)]; }
+  const fs = Math.min(max, w / (Math.max(...L.map(l => l.length)) * .55)).toFixed(1);
+  return L.map((l, i) => `<text class="wn" x="${x}" y="${(y + (i - (L.length - 1) / 2) * fs * 1.1).toFixed(1)}" font-size="${fs}">${esc(l)}</text>`).join("");
+}
+/* o: {label, sel, rings, cell(code) → {name, cls, tag, inner, outer}} */
+function wheel(o){
+  const R0 = 62, R3 = 234, R1 = o.rings ? 104 : R0, R2 = o.rings ? 192 : R3, rc = o.rings ? 150 : 152;
+  return `<svg class="wheel" viewBox="-240 -240 480 480" role="group" aria-label="${esc(o.label)}">
+    <defs><pattern id="w-hatch" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="9" height="9" class="wh-a"/><rect width="3.5" height="9" class="wh-b"/></pattern></defs>
+    ${W_ORDER.map(k => { const a = W_ANG[k], c = o.cell(k), on = o.sel === k, [x, y] = wxy(rc, a), w = Math.abs(a) === 0 || Math.abs(a) === 180 ? 0.9 * (R2 - R1) : 0.7 * rc;
+      const gl = (id, r) => { const [gx, gy] = wxy(r, a); return `<text class="wg" x="${gx}" y="${gy}" style="fill:${G[id].hue}"><title>${esc(first(G[id].n))}</title>${G[id].gl}</text>`; };
+      return `<g class="ws${on ? " on" : ""} ${c.cls || ""}" data-w="${k}" tabindex="0" role="button" aria-pressed="${on}" aria-label="${W_NAME[k]}: ${esc(c.name)}">
+        ${o.rings ? wedge(a, R0, R1, "wr wr-in") + wedge(a, R2, R3, "wr wr-out") : ""}${wedge(a, R1, R2, "wr wr-main")}
+        ${o.rings ? gl(c.inner, (R0 + R1) / 2) + gl(c.outer, (R2 + R3) / 2) : ""}
+        <text class="wd" x="${x}" y="${(y - 22).toFixed(1)}">${esc(c.tag || k)}</text>${wname(x, y + 8, c.name, w, 23)}</g>`; }).join("")}
+    <a class="wcentre" href="#graha/ketu" aria-label="Ketu ji — at the centre, without a direction"><circle r="${R0 - 3}"/><text class="wc-gl" y="-10" style="fill:${G.ketu.hue}">${G.ketu.gl}</text><text class="wc-nm" y="17">Ketu ji</text></a>
+  </svg>`;
+}
+const vState = {dir:"NE", tab:"chant"};
+const DIK_TABS = [["chant","Vedic chant"],["vaastu","Vaastu remedy"],["prayer","Kaal Chakra prayer"]];
+function dikPanel(){
+  const d = DIK.find(x => x[0] === vState.dir), vg = G[d[3]], kg = G[d[4]], kp = GRAHA_PRAYER[d[4]];
+  const body = {
+    chant: () => PREP("Before chanting or listening") + `<p class="label">The Dikpala — ${d[2]}</p>${verse(d[5], d[6])}<div class="recs">${d[7].map(([yt, title, dur]) => rec({yt, title, by:GH, dur})).join("")}</div>`,
+    vaastu: () => `<p>The ${d[1].toLowerCase()} is ruled by ${lord(d[3])} in Vaastu. To increase auspiciousness:</p>
+      <ul class="dikul">${(REMEDIES[vg.id].auspicious || []).map(x => `<li>${linkify(x)}</li>`).join("")}</ul>
+      <p class="muted small">All of ${esc(first(vg.n))}'s remedies — lifestyle, what to keep and to donate, tirtha and tapas — are on <a href="#graha/${vg.id}/remedies">${esc(first(vg.n))}'s page</a>.</p>`,
+    prayer: () => PREP("Before reciting or listening") + `${verse(kg.stotra, kg.meaning, kg.hue, "Navagraha Stotram")}
+      <p>Pray to <b>${kp[0]}</b>, who presides over ${esc(first(kg.n))}, and to ${esc(kg.av)}, the Vishnu avatar of ${esc(first(kg.n))}.</p>
+      <div class="recs">${kp[1].map(([yt, title, by]) => rec({yt, title, by})).join("")}</div>
+      ${KAVACH.some(h => h.p.includes(kg.id)) ? `<p class="kvlinks"><span class="label">Kavachams for ${esc(first(kg.n))}</span>${KAVACH.filter(h => h.p.includes(kg.id)).map(h => `<a href="#vaastu/kavachams" data-kv="${h.id}" data-kg="${kg.id}">${esc(h.t)}</a>`).join("")}</p>` : ""}`
+  };
+  return `<div class="vp-head"><button type="button" class="vp-back">↑ Choose another direction</button><p class="label">${d[1]}</p><h3>${d[2]}</h3><p class="muted">Vaastu ${lord(d[3])} · Kaal Chakra ${lord(d[4])}</p></div>
+    <div class="vp-tabs" role="tablist">${DIK_TABS.map(([k, nm]) => `<button type="button" role="tab" data-t="${k}" aria-selected="${vState.tab === k}">${nm}</button>`).join("")}</div>
+    <div class="vp-body" role="tabpanel">${body[vState.tab]()}</div>`;
+}
+V.vaastu = a => { setTitle("Vaastu and Kaal Chakra");
+  const m = /^dik-(\w+)$/.exec(a || ""); if (m && W_NAME[m[1].toUpperCase()]) { vState.dir = m[1].toUpperCase(); vState.tab = "chant"; }
+  return pagehead("Vaastu","Vaastu remedies and Kaal Chakra prayers","Each of the eight directions has its Dikpala, its guardian deity, and a graha. In Vaastu the grahas rule the directions in one order; in the Kaal Chakra, in another. Ketu ji has no direction and sits at the centre.") +
   `<nav class="vjump" aria-label="Go to">
      <a href="#vaastu/vaastu-remedies"><span class="label">Listen and chant</span><b>Vedic chantings</b><span class="muted">The Dikpala of each direction, its Vaastu remedy and its Kaal Chakra prayer</span></a>
-     <a href="#vaastu/kavachams"><span class="label">Recite</span><b>Kavachams</b><span class="muted">${KAVACH.length} hymns that place a protector in every direction</span></a>
+     <a href="#vaastu/kavachams"><span class="label">Recite</span><b>Kavachams</b><span class="muted">${KAVACH.length} hymns that place a devi or devata in every direction</span></a>
    </nav>` +
-  sec("The eight directions", "Each square: the direction, its Dikpala, and two grahas — first the Vaastu graha, then the Kaal Chakra graha. Choose a direction for its chant.", `<div class="vgrid" role="group" aria-label="The eight directions">
-     ${cell("NW")}${cell("N")}${cell("NE")}${cell("W")}
-     <div class="vc vc-mid"><a class="vc-dik" href="#graha/ketu"><span class="glyph" style="--h:${G.ketu.hue}">${G.ketu.gl}</span> Ketu ji</a></div>
-     ${cell("E")}${cell("SW")}${cell("S")}${cell("SE")}</div>
-     <div class="table" style="margin-top:var(--s6)"><table class="cards"><thead><tr><th>Direction</th><th>Dikpala</th><th>Vaastu graha</th><th>Kaal Chakra graha</th></tr></thead><tbody>
-     ${DIK.map(d => `<tr><td><b>${d[1]}</b></td><td data-l="Dikpala">${d[2]}</td><td data-l="Vaastu graha">${lord(d[3])}</td><td data-l="Kaal Chakra graha">${lord(d[4])}</td></tr>`).join("")}</tbody></table></div>`, "directions") +
-  sec("Direction by direction", "For each direction: the Vedic chant of its Dikpala; the remedies of its Vaastu graha; and the prayer to its Kaal Chakra graha — the graha's verse of the Navagraha Stotram, its presiding deity, and its Vishnu avatar.", PREP("Before chanting or listening") +
-     `<ol class="diklist">${DIK.map(d => { const vg = G[d[3]], kg = G[d[4]], kp = GRAHA_PRAYER[d[4]];
-       return `<li id="dik-${d[0].toLowerCase()}"><header><span class="vc-dir">${d[0]}</span><div><h3>${d[1]}</h3><p class="muted">Dikpala ${d[2]} · Vaastu ${lord(d[3])} · Kaal Chakra ${lord(d[4])}</p></div></header>
-        <div class="dikpart"><p class="label">The Dikpala — ${d[2]}</p>${verse(d[5], d[6])}<div class="recs">${d[7].map(([yt, title, dur]) => rec({yt, title, by:GH, dur})).join("")}</div></div>
-        <div class="dikpart"><p class="label">Vaastu remedy — ${esc(first(vg.n))}</p><p>The ${d[1].toLowerCase()} is ruled by ${lord(d[3])} in Vaastu. To increase auspiciousness:</p>
-          <ul class="dikul">${(REMEDIES[vg.id].auspicious || []).map(x => `<li>${linkify(x)}</li>`).join("")}</ul>
-          <p class="muted small">All of ${esc(first(vg.n))}'s remedies — lifestyle, what to keep and to donate, tirtha and tapas — are on <a href="#graha/${vg.id}/remedies">${esc(first(vg.n))}'s page</a>.</p></div>
-        <div class="dikpart"><p class="label">Kaal Chakra prayer — ${esc(first(kg.n))}</p>${verse(kg.stotra, kg.meaning, kg.hue, "Navagraha Stotram")}
-          <p>Pray to <b>${kp[0]}</b>, who presides over ${esc(first(kg.n))}, and to ${esc(kg.av)}, the Vishnu avatar of ${esc(first(kg.n))}.</p>
-          <div class="recs">${kp[1].map(([yt, title, by]) => rec({yt, title, by})).join("")}</div>
-          ${KAVACH.some(h => h.p.includes(kg.id)) ? `<p class="kvlinks"><span class="label">Kavachams for ${esc(first(kg.n))}</span>${KAVACH.filter(h => h.p.includes(kg.id)).map(h => `<a href="#vaastu/kavachams" data-kv="${h.id}" data-kg="${kg.id}">${esc(h.t)}</a>`).join("")}</p>` : ""}</div></li>`; }).join("")}</ol>`, "vaastu-remedies") +
-  sec("Kavachams of the directions", "Kavachams and stotrams that place a protector in each direction around the one who recites. Choose a graha, then a hymn, to see who guards each direction; choose a direction to compare it across every hymn.", PREP("Before reciting") + `<div id="kv"></div>`, "kavachams");
+  sec("Vedic chantings — the eight directions", "Choose a direction on the wheel. Its Dikpala's Vedic chant, its Vaastu remedy and its Kaal Chakra prayer open beside it.",
+    `<div class="vwrap"><div class="vwheel" id="vwheel"></div><div class="vpanel" id="vpanel" aria-live="polite"></div></div>`, "vaastu-remedies").replace('class="sec"', 'class="sec sec-wide"') +
+  sec("Kavachams of the directions", "Choose a graha, then one of its kavachams: the wheel shows the devi or devata who guards each direction in that hymn. Choose a direction to compare it across every hymn.", PREP("Before reciting") + `<div id="kv"></div>`, "kavachams").replace('class="sec"', 'class="sec sec-wide"');
 };
+function bindVaastu(){
+  const wbox = $("#vwheel"), panel = $("#vpanel"); if (!wbox) return bindKavach();
+  const draw = (scroll) => {
+    wbox.innerHTML = wheel({label:"The eight directions", sel:vState.dir, rings:true, cell: k => { const d = DIK.find(x => x[0] === k); return {name:d[2], inner:d[3], outer:d[4]}; }})
+      + `<p class="wkey"><span><b>Inner ring</b> Vaastu graha</span><span><b>Middle</b> Dikpala</span><span><b>Outer ring</b> Kaal Chakra graha</span></p>`;
+    panel.id = "dik-" + vState.dir.toLowerCase();
+    panel.innerHTML = dikPanel(); hydrate(panel);
+    $$(".ws", wbox).forEach(g => { const go = () => { vState.dir = g.dataset.w; draw(true); };
+      g.onclick = go; g.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } }; });
+    $$("[data-t]", panel).forEach(b => b.onclick = () => { vState.tab = b.dataset.t; draw(false); });
+    $(".vp-back", panel).onclick = () => { const y = wbox.getBoundingClientRect().top + scrollY - (($(".mast") || {}).offsetHeight || 110) - 12; scrollTo({top:y, behavior:"smooth"}); };
+    $$("[data-kv]", panel).forEach(x => x.onclick = e => { e.preventDefault(); if (window.kvOpen) kvOpen(x.dataset.kg, x.dataset.kv); });
+    /* on a narrow screen the panel sits under the wheel: bring it into view */
+    if (scroll && matchMedia("(max-width:860px)").matches) { const y = panel.getBoundingClientRect().top + scrollY - (($(".mast") || {}).offsetHeight || 110) - 12; scrollTo({top:y, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"}); }
+  };
+  draw(false); bindKavach();
+}
 
 /* the kavacham viewer: a compass of protectors for the chosen hymn, and one direction across every hymn */
 const KV_DIRS = [["NW","North-west","Corner"],["N","North","Front"],["NE","North-east","Corner"],["W","West","Left"],null,["E","East","Right"],["SW","South-west","Corner"],["S","South","Back"],["SE","South-east","Corner"]];
@@ -607,10 +653,6 @@ function bindKavach(){
   const shown = () => kvState.g ? KAVACH.filter(h => h.p.includes(kvState.g)) : KAVACH;
   const cur = () => KAVACH.find(h => h.id === kvState.h);
   const glyphs = h => h.p.map(id => `<span class="glyph" style="--h:${G[id].hue}" title="${esc(first(G[id].n))}">${G[id].gl}</span>`).join("");
-  const cell = (h, d) => { if (!d) { const up = h.d.UP, dn = h.d.DN;
-      return `<div class="kc kc-mid"><span class="label">Above</span><b>${up ? esc(plain(up[0])) : "—"}</b><span class="label" style="margin-top:var(--s2)">Below</span><b>${dn ? esc(plain(dn[0])) : "—"}</b></div>`; }
-    const e = h.d[d[0]];
-    return `<button type="button" class="kc kc-${e ? e[2] : "none"}${kvState.dir === d[0] ? " on" : ""}" data-k="${d[0]}" title="${e ? esc(KV_SURE[e[2]]) : "Not named"}"><span class="kc-dir">${h.rel ? d[2] : d[0]}</span><b>${e ? esc(plain(e[0])) : "not named"}</b>${e && e[1] ? `<span class="kc-mean">${esc(e[1])}</span>` : ""}</button>`; };
   const draw = () => {
     const L = shown(); if (!L.some(h => h.id === kvState.h)) kvState.h = (L[0] || KAVACH[0]).id;
     const h = cur(), dname = KV_ALL.find(x => x[0] === kvState.dir)[1];
@@ -618,7 +660,8 @@ function bindKavach(){
      <div class="kv-wrap">
        <ol class="kv-list">${L.map(x => `<li><button type="button" data-h="${x.id}" aria-current="${x.id === h.id}"><b>${esc(x.t)}</b><span class="kv-cov${x.full ? " full" : ""}">${esc(x.cov)}</span><span class="kv-g">${glyphs(x)}</span></button></li>`).join("")}</ol>
        <div class="kv-main">
-         <div class="kgrid" role="group" aria-label="Protectors of ${esc(h.t)}">${KV_DIRS.map(d => cell(h, d)).join("")}</div>
+         <div class="kv-wheel">${wheel({label:"Protectors of " + h.t, sel:kvState.dir, cell: k => { const e = h.d[k], dd = KV_DIRS.find(x => x && x[0] === k); return {name: e ? plain(e[0]) : "not named", cls: "w-" + (e ? e[2] : "none"), tag: h.rel ? dd[2] : k}; }})}</div>
+         ${h.d.UP || h.d.DN ? `<p class="kv-updn">${h.d.UP ? `<span><span class="label">Above</span> ${esc(plain(h.d.UP[0]))}</span>` : ""}${h.d.DN ? `<span><span class="label">Below</span> ${esc(plain(h.d.DN[0]))}</span>` : ""}</p>` : ""}
          <p class="kv-key"><span><span class="kk kc-c"></span>Confirmed in a source</span><span><span class="kk kc-t"></span>From an English translation</span><span><span class="kk kc-m"></span>From memory — not confirmed</span><span><span class="kk kc-none"></span>Not named</span></p>
          ${h.all ? `<p class="kv-allround"><span class="label">All around</span>${esc(plain(h.all[0]))} — ${esc(h.all[1])}</p>` : ""}
          <h3 class="kv-title">${esc(h.t)}</h3>
@@ -638,11 +681,12 @@ function bindKavach(){
     hydrate(box); if (window.AUTOLINK) window.AUTOLINK(box);
     $$("[data-g]", box).forEach(b => b.onclick = () => { kvState.g = b.dataset.g; draw(); });
     $$(".kv-list [data-h]", box).forEach(b => b.onclick = () => { kvState.h = b.dataset.h; draw(); });
-    $$(".kc[data-k]", box).forEach(b => b.onclick = () => { kvState.dir = b.dataset.k; draw(); });
+    $$(".kv-wheel .ws", box).forEach(g => { const go = () => { kvState.dir = g.dataset.w; draw(); $(".kv-cmp", box).scrollIntoView({behavior:"smooth", block:"start"}); };
+      g.onclick = go; g.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } }; });
     $$("[data-d]", box).forEach(b => b.onclick = () => { kvState.dir = b.dataset.d; draw(); });
-    $$(".kv-row", box).forEach(r => r.onclick = () => { kvState.h = r.dataset.h; draw(); $(".kgrid", box).scrollIntoView({behavior:"smooth", block:"center"}); });
+    $$(".kv-row", box).forEach(r => r.onclick = () => { kvState.h = r.dataset.h; draw(); $(".kv-wheel", box).scrollIntoView({behavior:"smooth", block:"center"}); });
   };
-  $$("[data-kv]").forEach(a => a.onclick = e => { e.preventDefault(); kvState.g = a.dataset.kg; kvState.h = a.dataset.kv; draw(); box.scrollIntoView({behavior:"smooth", block:"start"}); });
+  window.kvOpen = (g, h) => { kvState.g = g; kvState.h = h; draw(); box.scrollIntoView({behavior:"smooth", block:"start"}); };
   draw();
 }
 
@@ -758,7 +802,7 @@ const BIND = {
   badhaka: () => { $$('input[name="bfrom"]').forEach(r => r.onchange = () => { const st = store.get("badhaka", {}); st.from = r.value; store.set("badhaka", st); renderBadhaka(); }); renderBadhaka(); },
   special: bindTapas,
   jukebox: bindJukebox,
-  vaastu: bindKavach,
+  vaastu: bindVaastu,
   maraka: () => { const s = $("#m-lagna"); if (s){ s.onchange = renderMaraka; renderMaraka(); } }
 };
 function route(){
