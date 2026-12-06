@@ -622,7 +622,7 @@ V.vaastu = a => { setTitle("Vaastu and Kaal Chakra");
    </nav>` +
   sec("Vedic chantings — the eight directions", "Choose a direction on the wheel. Its Dikpala's Vedic chant, its Vaastu remedy and its Kaal Chakra prayer open beside it.",
     `<div class="vwrap"><div class="vwheel" id="vwheel"></div><div class="vpanel" id="vpanel" aria-live="polite"></div></div>`, "vaastu-remedies").replace('class="sec"', 'class="sec sec-wide"') +
-  sec("Kavachams of the directions", "Choose a graha, then one of its kavachams: the wheel shows the devi or devata who guards each direction in that hymn. Choose a direction to compare it across every hymn.", PREP("Before reciting") + `<div id="kv"></div>`, "kavachams").replace('class="sec"', 'class="sec sec-wide"');
+  sec("Kavachams of the directions", "Choose a graha, then one of its kavachams: the wheel shows the devi or devata who guards each direction in that hymn. Choose a direction to compare it across every hymn. The verses are from <a href=\"https://sanskritdocuments.org\" target=\"_blank\" rel=\"noopener\">sanskritdocuments.org</a>, used with their permission.", PREP("Before reciting") + `<div id="kv"></div>`, "kavachams").replace('class="sec"', 'class="sec sec-wide"');
 };
 function bindVaastu(){
   const wbox = $("#vwheel"), panel = $("#vpanel"); if (!wbox) return bindKavach();
