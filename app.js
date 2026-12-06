@@ -552,6 +552,7 @@ const GRAHA_PRAYER = {
 };
 /* where each Dikpala verse comes from */
 const DIK_SRC = {E:"Nakshatra Suktam · Taittiriya Brahmana", SE:"Nakshatra Suktam · Taittiriya Brahmana", S:"Nakshatra Suktam · Taittiriya Brahmana", SW:"Nakshatra Suktam · Taittiriya Brahmana", W:"Nakshatra Suktam · Taittiriya Brahmana", NW:"Taittiriya Upanishad · Shikshavalli", N:"Mantra Pushpam · Taittiriya Aranyaka", NE:"Mahanarayana Upanishad"};
+const VEDA_BY = "Krishna Yajur Veda — heard by the rishis, with no human author";
 const DIK = [
  ["E","East","Indra","surya","surya","indro jyeṣṭhām anu nakṣatram eti","Indra moves with the Jyeshtha nakshatra.",
    [["rsb17JyE8Gk","Jyeshtha Nakshatra mantra — to Indra","7 min"],["4VnLaJQODvY","Yajnena Gaatum — invoking Indra, Rig Veda","5 min"]],"Varaha"],
@@ -602,7 +603,7 @@ const DIK_TABS = [["chant","Vedic chant"],["vaastu","Vaastu remedy"],["prayer","
 function dikPanel(){
   const d = DIK.find(x => x[0] === vState.dir), vg = G[d[3]], kg = G[d[4]], kp = GRAHA_PRAYER[d[4]];
   const body = {
-    chant: () => PREP("Before chanting or listening") + `<p class="label">The Dikpala — ${d[2]}</p>${verse(d[5], d[6], "", "Source · " + DIK_SRC[d[0]])}<div class="recs">${d[7].map(([yt, title, dur]) => rec({yt, title, by:GH, dur})).join("")}</div>`,
+    chant: () => PREP("Before chanting or listening") + `<p class="label">The Dikpala — ${d[2]}</p>${verse(d[5], d[6], "", "Source · " + DIK_SRC[d[0]] + " · " + VEDA_BY)}<div class="recs">${d[7].map(([yt, title, dur]) => rec({yt, title, by:GH, dur})).join("")}</div>`,
     vaastu: () => `<p>The ${d[1].toLowerCase()} is ruled by ${lord(d[3])} in Vaastu. To increase auspiciousness:</p>
       <ul class="dikul">${(REMEDIES[vg.id].auspicious || []).map(x => `<li>${linkify(x)}</li>`).join("")}</ul>
       <p class="muted small">All of ${esc(first(vg.n))}'s remedies — lifestyle, what to keep and to donate, tirtha and tapas — are on <a href="#graha/${vg.id}/remedies">${esc(first(vg.n))}'s page</a>.</p>`,
@@ -666,9 +667,9 @@ function bindKavach(){
          <p class="kv-key"><span><span class="kk kc-c"></span>Confirmed in a source</span><span><span class="kk kc-t"></span>From an English translation</span><span><span class="kk kc-m"></span>From memory — not confirmed</span><span><span class="kk kc-none"></span>Not named</span></p>
          ${h.all ? `<p class="kv-allround"><span class="label">All around</span>${esc(plain(h.all[0]))} — ${esc(h.all[1])}</p>` : ""}
          <h3 class="kv-title">${esc(h.t)}</h3>
-         <p class="muted small" style="margin:0 0 var(--s3)">${esc(h.src)}${h.sa ? " · " + esc(h.sa) : ""} · ${glyphs(h)}</p>
+         <p class="muted small" style="margin:0 0 var(--s3)">${esc(h.src)}${h.by ? " · " + esc(h.by) : ""}${h.sa ? " · " + esc(h.sa) : ""} · ${glyphs(h)}</p>
          ${h.note ? `<p class="kv-note">${esc(h.note)}</p>` : ""}
-         ${h.v ? verse(h.v, "", "", "Source · " + esc(h.src)) : ""}
+         ${h.v ? verse(h.v, "", "", "Source · " + esc(h.src) + (h.by ? " · " + esc(h.by) : "")) : ""}
          ${h.rec ? `<div class="recs">${rec({yt:h.rec, title:"Sri " + h.t, by:"Geethanjali"})}</div>` : ""}
          <div class="table"><table class="cards"><thead><tr><th>${h.rel ? "Side" : "Direction"}</th><th>Protector</th><th>Meaning</th><th>How sure</th></tr></thead><tbody>
            ${KV_ALL.filter(([k]) => h.d[k]).map(([k, nm]) => { const e = h.d[k], dd = KV_DIRS.find(x => x && x[0] === k); return `<tr><td>${h.rel && dd ? dd[2] : nm}</td><td data-l="Protector"><b>${esc(plain(e[0]))}</b></td><td data-l="Meaning">${esc(e[1])}</td><td data-l="How sure" class="muted small">${KV_SURE[e[2]]}</td></tr>`; }).join("")}</tbody></table></div>
