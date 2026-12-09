@@ -57,16 +57,16 @@ const mins = d => { if (!d) return ""; const m = String(d).match(/^(?:(\d+):)?(\
   const n = String(d).match(/^~?\s*(\d+)\s*min$/); return n ? "~" + n[1] + " min" : d; };
 /* the approximate running time of a video: its own dur, else the length read from YouTube — from the start point to the end, for a clip that starts part-way */
 const vlen = r => r.dur ? mins(r.dur) : (window.YT_LEN && YT_LEN[r.yt] ? secLabel(YT_LEN[r.yt] - (+r.start || 0)) : "");
-/* two recordings of the same piece side by side: say which is the shorter and which the longer */
+/* two recordings of the same piece side by side: the shorter one is marked "quick"; the longer one has no mark */
 const LEN_PAIR = {
-  "9DElpxh2TJk":"shorter", "omEAUFpeExY":"longer",     /* Shiva Panchakshara Nakshatramala Stotram */
-  "6xsSDxf1oY4":"shorter", "_Am2_lF5dpc":"longer",     /* Bhagavan Manasa Puja */
-  "JYsFW5GKXyg":"shorter", "9Cf30UbYnlg":"longer",     /* Devi Suktam */
-  "hOjChrwFlAk":"shorter", "FT2yD-tXgdQ":"longer",     /* Sri Suktam */
-  "0f1VW61r6ro":"shorter", "CjfOC116PUo":"longer",     /* Aruna Prashnam */
-  "zufEizkaCnQ":"shorter", "Xvjh4UXbqOg":"longer"      /* Lalitha Sahasranama, meditative and melodic */
+  "9DElpxh2TJk":"quick",     /* Shiva Panchakshara Nakshatramala Stotram */
+  "6xsSDxf1oY4":"quick",     /* Bhagavan Manasa Puja */
+  "JYsFW5GKXyg":"quick",     /* Devi Suktam */
+  "hOjChrwFlAk":"quick",     /* Sri Suktam */
+  "0f1VW61r6ro":"quick",     /* Aruna Prashnam */
+  "zufEizkaCnQ":"quick"      /* Lalitha Sahasranama, meditative and melodic */
 };
-const lenNote = r => { const l = vlen(r), w = r.len || LEN_PAIR[r.yt]; return w ? (l ? l + ", the " + w + " one" : "the " + w + " one") : l; };
+const lenNote = r => { const l = vlen(r), w = r.len || LEN_PAIR[r.yt]; return w ? (l ? l + ", " + w : w) : l; };
 const rec = r => (r && r.yt) ? `<a class="rec-a" href="https://www.youtube.com/watch?v=${esc(r.yt)}${r.start?`&t=${+r.start}s`:""}" target="_blank" rel="noopener"><img loading="lazy" src="https://i.ytimg.com/vi/${esc(r.yt)}/mqdefault.jpg" alt=""><span><b>${esc(r.title || r.t)}</b><span>${esc([r.by, lenNote(r)].filter(Boolean).join(" · "))}</span></span></a>` : "";
 const listCard = x => `<a class="rec-a" href="https://www.youtube.com/playlist?list=${esc(x.list)}" target="_blank" rel="noopener"><img loading="lazy" src="https://i.ytimg.com/vi/${esc(x.thumb || "")}/mqdefault.jpg" alt=""><span><b>${esc(x.t)}</b><span>${esc(x.by)}</span></span></a>`;
 /* the full Navagraha Stotram, sung */
@@ -367,7 +367,7 @@ V.nakshatras = () => { setTitle("Nakshatras");
   ${NAKSHATRAS.map((n,i)=>`<tr><td class="num">${i+1}</td><td><b>${esc(n[0])}</b></td><td data-l="Graha">${NAK_LORD[n[1]] ? lord(NAK_LORD[n[1]]) : esc(n[1])}</td><td data-l="Deity">${esc(n[2])}</td><td data-l="Tree">${esc(n[3])}</td><td style="min-width:200px">${rec({yt:n[4], title:n[0]+" — mantra japa", by:"The Ghanapati"})}</td><td data-l="Nakshatramala verse" style="min-width:240px"><p class="label">Verse ${i+1}</p><p class="sk nakv">${esc(NAKMALA_VERSES[i][0])}</p><p class="muted small"><a href="#nakshatras/nakshatramala">Meaning</a></p></td></tr>`).join("")}</tbody></table></div>` +
   sec("A stotram for all twenty-seven", "The Shiva Panchakshara Nakshatramala Stotram of Adi Shankaracharya — a garland of 27 verses, one for each nakshatra, every line ending in Namah Shivaya. A stotram, not a Vedic chant: anyone may recite it.",
     `<div class="pair"><div><p>Chant the whole garland, or listen to it. For your own nakshatra, chant its verse: verse 1 for Ashwini, verse 2 for Bharani, and so on to verse 27 for Revati. A 28th verse closes the stotram with its fruit: whoever wears this garland of stars at the throat becomes like the Moon, who wears the stars.</p>
-      <p>Two recordings: <b>the longer one, about 15 minutes</b>, from Sringeri Sharada Peetham, with every verse on screen; and <b>the shorter one, about 5 minutes</b>.</p>
+      <p>Two recordings: about 15 minutes, from Sringeri Sharada Peetham, with every verse on screen; and a quick one, about 5 minutes.</p>
       <p class="muted small">The full text to read along: <a href="${NAKMALA_TEXT}" target="_blank" rel="noopener">sanskritdocuments.org</a>. It is also part of the <a href="${PUJA_PDF}" download>Dainik Shaligram Puja</a> (PDF).</p></div>
       <div class="recs" style="grid-template-columns:1fr">${NAKMALA.map(rec).join("")}</div></div>
     <h3 style="margin:var(--s6) 0 var(--s3)">The meaning, verse by verse</h3>
@@ -508,9 +508,11 @@ V.special = () => { setTitle("Special remedies");
       return `<tr><td>${lord(g.id)}</td><td data-l="Tree or plant">${esc(g.samidh)}</td><td data-l="River">${rv.join("<br>")}</td></tr>`; }).join("")}</tbody></table></div>`, "lupta") +
   sec("Gandanta", "A graha in Gandanta, running its Mahadasha.", `<div class="pair" id="shaligram-puja"><div><p class="callout">Get a Shaligram from Nepal and worship it every day. The remedy is to do Shaligram puja — every day.</p>
       <p class="muted" style="margin-top:var(--s3)">The Shaligram is Vishnu himself in stone, from the Gandaki river.</p>
-      <p style="margin-top:var(--s4)">Sit before Shaligramji with the panchapatra, offer water and Tulsi, listen to or chant the Shiva Panchakshara Nakshatramala Stotram, and end by offering everything to Narayana. Even on a busy day, do a little; while travelling, do it in the mind.</p>
-      <p><a class="dl" href="${PUJA_PDF}" download><b>Download the instructions — Dainik Shaligram Puja</b> <span class="muted">(PDF, one page)</span></a></p></div>
-      <div class="recs" style="grid-template-columns:1fr;align-content:start">${NAKMALA.map(rec).join("")}</div></div>`, "gandanta") +
+      <p style="margin-top:var(--s4)">Sit before Shaligramji with the panchapatra, offer water and Tulsi, chant a stotram, and end by offering everything to Narayana. Even on a busy day, do a little; while travelling, do it in the mind.</p>
+      <p><a class="dl" href="${PUJA_PDF}" download><b>Download the instructions — Dainik Shaligram Puja</b> <span class="muted">(PDF, one page)</span></a></p>
+      <h3 style="margin:var(--s5) 0 var(--s2)">Begin in the mind — Bhagavan Manasa Puja</h3>
+      <p>Before the outer puja, or in its place while travelling, worship Sri Krishna in the mind, offering by offering. The full text: <a href="https://sanskritdocuments.org/doc_z_misc_shankara/bhagavanmAnasapUjA.html" target="_blank" rel="noopener">sanskritdocuments.org</a>.</p></div>
+      <div class="recs" style="grid-template-columns:1fr;align-content:start">${BHAGAVAN_MANASA.map(rec).join("")}</div></div>`, "gandanta") +
   sec("Sarpa dosha", "", `<div class="pair"><div><p>A small Shivalinga of silver — about half the size of your thumb — with a snake's hood over it.</p><p>Every day, pour water mixed with milk over it, and chant Om Namah Shivaya 108 times.</p></div><div>${BEFORE}${verse("Om Namaḥ Śivāya","Om, salutations to Shiva.","","The mantra")}</div></div>
     <p style="margin-top:var(--s5)">A Sarpa Suktam Homa also helps.</p><div class="recs">${rec({yt:"zPGZ3SkC8nY", title:"Sarpa Suktam Homa", by:"Vaidic Dharma Sansthan · VDS"})}</div>`, "sarpa") +
   sec("Sleep and anxiety", "Listening remedies for difficulty in sleeping, and for anxiety.", `<div class="pair">
