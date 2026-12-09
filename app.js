@@ -50,9 +50,24 @@ function hydrate(root){ $$("figure.wimg[data-wiki]", root).forEach(f => { if (!f
 
 /* ---------------- building blocks ---------------- */
 /* every length shown the same way: "4 min" */
-const mins = d => { if (!d) return ""; const m = String(d).match(/^(?:(\d+):)?(\d+):(\d\d)$/); if (!m) return d;
-  const t = (+(m[1]||0))*3600 + (+m[2])*60 + (+m[3]); return Math.max(1, Math.round(t/60)) + " min"; };
-const rec = r => (r && r.yt) ? `<a class="rec-a" href="https://www.youtube.com/watch?v=${esc(r.yt)}${r.start?`&t=${+r.start}s`:""}" target="_blank" rel="noopener"><img loading="lazy" src="https://i.ytimg.com/vi/${esc(r.yt)}/mqdefault.jpg" alt=""><span><b>${esc(r.title || r.t)}</b><span>${esc([r.by, mins(r.dur)].filter(Boolean).join(" · "))}</span></span></a>` : "";
+const secLabel = t => { const m = Math.max(1, Math.round(t/60)); if (m < 90) return "~" + m + " min";
+  const r = Math.round(m/5)*5; return "~" + Math.floor(r/60) + " h" + (r%60 ? " " + (r%60) + " min" : ""); };
+const mins = d => { if (!d) return ""; const m = String(d).match(/^(?:(\d+):)?(\d+):(\d\d)$/);
+  if (m) return secLabel((+(m[1]||0))*3600 + (+m[2])*60 + (+m[3]));
+  const n = String(d).match(/^~?\s*(\d+)\s*min$/); return n ? "~" + n[1] + " min" : d; };
+/* the approximate running time of a video: its own dur, else the length read from YouTube — from the start point to the end, for a clip that starts part-way */
+const vlen = r => r.dur ? mins(r.dur) : (window.YT_LEN && YT_LEN[r.yt] ? secLabel(YT_LEN[r.yt] - (+r.start || 0)) : "");
+/* two recordings of the same piece side by side: say which is the shorter and which the longer */
+const LEN_PAIR = {
+  "9DElpxh2TJk":"shorter", "omEAUFpeExY":"longer",     /* Shiva Panchakshara Nakshatramala Stotram */
+  "6xsSDxf1oY4":"shorter", "_Am2_lF5dpc":"longer",     /* Bhagavan Manasa Puja */
+  "JYsFW5GKXyg":"shorter", "9Cf30UbYnlg":"longer",     /* Devi Suktam */
+  "hOjChrwFlAk":"shorter", "FT2yD-tXgdQ":"longer",     /* Sri Suktam */
+  "0f1VW61r6ro":"shorter", "CjfOC116PUo":"longer",     /* Aruna Prashnam */
+  "zufEizkaCnQ":"shorter", "Xvjh4UXbqOg":"longer"      /* Lalitha Sahasranama, meditative and melodic */
+};
+const lenNote = r => { const l = vlen(r), w = r.len || LEN_PAIR[r.yt]; return w ? (l ? l + ", the " + w + " one" : "the " + w + " one") : l; };
+const rec = r => (r && r.yt) ? `<a class="rec-a" href="https://www.youtube.com/watch?v=${esc(r.yt)}${r.start?`&t=${+r.start}s`:""}" target="_blank" rel="noopener"><img loading="lazy" src="https://i.ytimg.com/vi/${esc(r.yt)}/mqdefault.jpg" alt=""><span><b>${esc(r.title || r.t)}</b><span>${esc([r.by, lenNote(r)].filter(Boolean).join(" · "))}</span></span></a>` : "";
 const listCard = x => `<a class="rec-a" href="https://www.youtube.com/playlist?list=${esc(x.list)}" target="_blank" rel="noopener"><img loading="lazy" src="https://i.ytimg.com/vi/${esc(x.thumb || "")}/mqdefault.jpg" alt=""><span><b>${esc(x.t)}</b><span>${esc(x.by)}</span></span></a>`;
 /* the full Navagraha Stotram, sung */
 const NAVA_STOTRAM = {yt:"g6zHBogmPnA", t:"Navagraha Stotram — all nine verses, with lyrics", by:"Rajshri Soul", dur:"4 min"};
@@ -170,9 +185,9 @@ V.navagraha = () => { setTitle("The Navagrahas");
   sec("Surya Namaskar", "", `<p>Do it every day. It is a remedy for the seven grahas from the Sun to Saturn.</p><div class="recs">${r(SURYA_NAMASKAR)}</div>`, "surya-namaskar") +
   sec("Navagraha Homa", "", `<p class="callout">Navagraha Homa is suggested for every graha. It is the one homa that pacifies all nine together.</p><p style="margin-top:var(--s4)">Do Nadi Shodhana and Padma Sadhana first, and then simply sit through the homa.</p><div class="recs" style="margin-top:var(--s5)">${HOMA_ALL.map(r).join("")}</div>`, "homa") +
   sec("Meditation", "Guided meditations by Gurudev. The first three go through all the chakras, so they reach all nine grahas; the length of each is beside its name. The meditation for each graha's own chakra is on that graha's page.", `<ul class="list-rules">
-     <li><h3>All seven chakras <span class="dur">${allSeven.dur}</span></h3><div class="recs">${r(allSeven)}</div></li>
-     <li><h3>Sahasrara <span class="dur">${sahasrara.dur}</span></h3><p>The crown chakra.</p><div class="recs">${r(sahasrara)}</div></li>
-     <li><h3>Hari Om meditation <span class="dur">${hariOm.dur}</span></h3><div class="recs">${r(hariOm)}</div></li>
+     <li><h3>All seven chakras <span class="dur">${vlen(allSeven)}</span></h3><div class="recs">${r(allSeven)}</div></li>
+     <li><h3>Sahasrara <span class="dur">${vlen(sahasrara)}</span></h3><p>The crown chakra.</p><div class="recs">${r(sahasrara)}</div></li>
+     <li><h3>Hari Om meditation <span class="dur">${vlen(hariOm)}</span></h3><div class="recs">${r(hariOm)}</div></li>
      <li><h3>Navaratri meditations</h3><p>A series of meditations with Gurudev on Devi Maa — Amba, Maha Lakshmi, Maha Kali, Tripura Sundari, Jaya Durga.</p><div class="recs">${seriesCard(SERIES.navaratri)}</div></li></ul>`, "meditation") +
   sec("Wisdom", "Knowledge to listen to.", `<div class="recs wisdom">${seriesCard(SERIES.saptamatrika)}</div><p class="muted" style="margin-top:var(--s3);max-width:var(--measure)">Gurudev on the seven Divine Mothers of the Durga Saptashati — Brahmani, Vaishnavi, Maheshvari, Indrani, Kaumari, Varahi and Chamundi.</p>`, "wisdom") +
   sec("Other homas", "Homas for particular needs, recorded at the VDS / Art of Living Bangalore Ashram by Vaidic Dharma Sansthan. The homas for each graha are on its own page.", `<ul class="list-rules">${HOMA_OTHER.map(([x, why]) => `<li><p>${esc(why)}</p><div class="recs">${r(x)}</div></li>`).join("")}</ul>`, "other-homas");
@@ -336,12 +351,24 @@ V.rashis = () => { setTitle("Rashis");
   </tbody></table></div>`; };
 
 /* ---------------- Nakshatras ---------------- */
+/* the Shiva Panchakshara Nakshatramala Stotram — 27 verses, one for each nakshatra */
+const NAKMALA = [{yt:"omEAUFpeExY", t:"Shiva Panchakshara Nakshatramala Stotram — lyrics on screen", by:"Sringeri Sharada Peetham"},
+  {yt:"9DElpxh2TJk", t:"Shiva Panchakshara Nakshatramala Stotram"}];
+const NAKMALA_TEXT = "https://sanskritdocuments.org/doc_shiva/shiva5nakshatra.html";
+const PUJA_PDF = "downloads/dainik-shaligram-puja.pdf";
+/* Bhagavan Manasa Puja — the worship of Sri Krishna in the mind */
+const BHAGAVAN_MANASA = [{yt:"_Am2_lF5dpc", t:"Shri Bhagwanmansa Puja", by:"Pandit Jasraj"}, {yt:"6xsSDxf1oY4", t:"Shri Krishna Manas Puja Stotram", by:"Amrita Chaturvedi"}];
 const NAK_LORD = {Sun:"surya", Moon:"chandra", Mars:"mangala", Mercury:"budha", Jupiter:"guru", Venus:"shukra", Saturn:"shani", Rahu:"rahu", Ketu:"ketu"};
 V.nakshatras = () => { setTitle("Nakshatras");
   return pagehead("Nakshatra","The twenty-seven nakshatras","Nakshatras are the energies behind the environment — the Moon's field. Each of the nine grahas and the Lagna sits in a nakshatra, so a chart has up to ten nakshatras: the Moon's nakshatra, the Lagna's nakshatra, and the nakshatra of every other graha. When the Moon's energy, the Moon's field, is not strong, pray to any of these nakshatras. Listen to its Vedic mantra, chanted by The Ghanapati, and plant or worship its tree.") +
   `<div style="max-width:440px;margin-bottom:var(--s6)"><p class="label" style="margin-bottom:var(--s2)">All twenty-seven together</p>${rec(YT.nakSuktam)}</div>
   <div class="table"><table class="cards"><thead><tr><th></th><th>Nakshatra</th><th>Graha</th><th>Deity</th><th>Tree</th><th>Recitation</th></tr></thead><tbody>
-  ${NAKSHATRAS.map((n,i)=>`<tr><td class="num">${i+1}</td><td><b>${esc(n[0])}</b></td><td data-l="Graha">${NAK_LORD[n[1]] ? lord(NAK_LORD[n[1]]) : esc(n[1])}</td><td data-l="Deity">${esc(n[2])}</td><td data-l="Tree">${esc(n[3])}</td><td style="min-width:240px">${rec({yt:n[4], title:n[0]+" — mantra japa", by:"The Ghanapati"})}</td></tr>`).join("")}</tbody></table></div>`; };
+  ${NAKSHATRAS.map((n,i)=>`<tr><td class="num">${i+1}</td><td><b>${esc(n[0])}</b></td><td data-l="Graha">${NAK_LORD[n[1]] ? lord(NAK_LORD[n[1]]) : esc(n[1])}</td><td data-l="Deity">${esc(n[2])}</td><td data-l="Tree">${esc(n[3])}</td><td style="min-width:240px">${rec({yt:n[4], title:n[0]+" — mantra japa", by:"The Ghanapati"})}</td></tr>`).join("")}</tbody></table></div>` +
+  sec("A stotram for all twenty-seven", "The Shiva Panchakshara Nakshatramala Stotram of Adi Shankaracharya — a garland of 27 verses, one for each nakshatra, every line ending in Namah Shivaya. A stotram, not a Vedic chant: anyone may recite it.",
+    `<div class="pair"><div><p>Chant the whole garland, or listen to it. For your own nakshatra, chant its verse: verse 1 for Ashwini, verse 2 for Bharani, and so on to verse 27 for Revati. A 28th verse closes the stotram with its fruit: whoever wears this garland of stars at the throat becomes like the Moon, who wears the stars.</p>
+      <p>Two recordings: <b>the longer one, about 15 minutes</b>, from Sringeri Sharada Peetham, with every verse on screen; and <b>the shorter one, about 5 minutes</b>.</p>
+      <p class="muted small">The full text to read along: <a href="${NAKMALA_TEXT}" target="_blank" rel="noopener">sanskritdocuments.org</a>. It is also part of the <a href="${PUJA_PDF}" download>Dainik Shaligram Puja</a> (PDF).</p></div>
+      <div class="recs" style="grid-template-columns:1fr">${NAKMALA.map(rec).join("")}</div></div>`, "nakshatramala"); };
 
 /* ---------------- Badhaka ---------------- */
 function badhakaOf(ref){ const q = ref % 3, bs = (ref + [10,8,6][q]) % 12; return {q, house:[11,9,7][q], bs, lords:SIGN_LORDS[bs]}; }
@@ -473,7 +500,12 @@ V.special = () => { setTitle("Special remedies");
     <div class="table"><table class="cards"><thead><tr><th>Graha</th><th>Tree or plant</th><th>River</th></tr></thead><tbody>
     ${GRAHAS.map(g => { const rv = SIGN_LORDS.map((ls, i) => ls.includes(g.id) ? `${RIVER[i]} <span class="muted small">(${SIGNS[i]})</span>` : "").filter(Boolean);
       return `<tr><td>${lord(g.id)}</td><td data-l="Tree or plant">${esc(g.samidh)}</td><td data-l="River">${rv.join("<br>")}</td></tr>`; }).join("")}</tbody></table></div>`, "lupta") +
-  sec("Gandanta", "A graha in Gandanta, running its Mahadasha.", `<p class="callout">Get a Shaligram from Nepal and worship it every day.</p><p class="muted" style="margin-top:var(--s3)">The Shaligram is Vishnu himself in stone, from the Gandaki river.</p>`, "gandanta") +
+  sec("Gandanta", "A graha in Gandanta, running its Mahadasha.", `<p class="callout">Get a Shaligram from Nepal and worship it every day.</p><p class="muted" style="margin-top:var(--s3)">The Shaligram is Vishnu himself in stone, from the Gandaki river. How to worship Him: <a href="#special/shaligram-puja">Shaligram Puja</a> below.</p>`, "gandanta") +
+  sec("Shaligram Puja", "A remedy done every day at home.", `<div class="pair"><div><p class="callout">The remedy is to do Shaligram puja — every day.</p>
+      <p style="margin-top:var(--s4)">Sit before Shaligramji with the panchapatra, offer water and Tulsi, listen to or chant the Shiva Panchakshara Nakshatramala Stotram, and end by offering everything to Narayana. Even on a busy day, do a little; while travelling, do it in the mind.</p>
+      <p><a class="dl" href="${PUJA_PDF}" download><b>Download the instructions — Dainik Shaligram Puja</b> <span class="muted">(PDF, one page)</span></a></p>
+      <p class="muted small">The PDF has every step and mantra, a short sankalpa, the rush and travel versions, and links to the stotram: the longer recording, about 15 minutes, and the shorter one, about 5 minutes. More about the Shaligram: <a href="#shaligram">Shaligram Puja</a>.</p></div>
+      <div class="recs" style="grid-template-columns:1fr">${NAKMALA.map(rec).join("")}</div></div>`, "shaligram-puja") +
   sec("Sarpa dosha", "", `<div class="pair"><div><p>A small Shivalinga of silver — about half the size of your thumb — with a snake's hood over it.</p><p>Every day, pour water mixed with milk over it, and chant Om Namah Shivaya 108 times.</p></div><div>${BEFORE}${verse("Om Namaḥ Śivāya","Om, salutations to Shiva.","","The mantra")}</div></div>
     <p style="margin-top:var(--s5)">A Sarpa Suktam Homa also helps.</p><div class="recs">${rec({yt:"zPGZ3SkC8nY", title:"Sarpa Suktam Homa", by:"Vaidic Dharma Sansthan · VDS"})}</div>`, "sarpa") +
   sec("Sleep and anxiety", "Listening remedies for difficulty in sleeping, and for anxiety.", `<div class="pair">
@@ -750,7 +782,7 @@ function bindJukebox(){
       : `<button type="button" class="jk-poster" aria-label="Play ${esc(it.t)}"><img src="${thumb(it)}" alt=""><span class="jk-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span></button>`;
     $("#jk-label").textContent = play ? "Now playing" : "Ready to play";
     $("#jk-title").textContent = it.t;
-    $("#jk-by").textContent = [it.by, mins(it.dur)].filter(Boolean).join(" · ");
+    $("#jk-by").textContent = [it.by, lenNote(it)].filter(Boolean).join(" · ");
     $("#jk-g").innerHTML = jukeGlyphs(it);
     $("#jk-yt").href = ytUrl(it);
     const poster = $(".jk-poster"); if (poster) poster.onclick = () => show(it, true);
@@ -759,7 +791,7 @@ function bindJukebox(){
   const draw = () => {
     const P = pool();
     $("#jk-count").textContent = `${P.length} recording${P.length === 1 ? "" : "s"}${filter ? ` for ${first(G[filter].n)}` : ""}`;
-    list.innerHTML = P.map(it => `<li data-yt="${it.yt}"><button type="button" class="jk-item"><img loading="lazy" src="https://i.ytimg.com/vi/${it.yt}/mqdefault.jpg" alt=""><span><b>${esc(it.t)}</b><span class="muted">${esc([it.by, mins(it.dur)].filter(Boolean).join(" · "))}</span><span class="jk-g">${jukeGlyphs(it)}</span></span></button></li>`).join("");
+    list.innerHTML = P.map(it => `<li data-yt="${it.yt}"><button type="button" class="jk-item"><img loading="lazy" src="https://i.ytimg.com/vi/${it.yt}/mqdefault.jpg" alt=""><span><b>${esc(it.t)}</b><span class="muted">${esc([it.by, lenNote(it)].filter(Boolean).join(" · "))}</span><span class="jk-g">${jukeGlyphs(it)}</span></span></button></li>`).join("");
     $$("#jk-list .jk-item").forEach(b => b.onclick = () => { show(L.find(x => x.yt === b.parentNode.dataset.yt), true); $(".jk-stage").scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block:"start"}); });
     if (current) $$("#jk-list li").forEach(li => li.classList.toggle("on", li.dataset.yt === current.yt));
   };
@@ -823,7 +855,7 @@ V.shaligram = () => { setTitle("Shaligram Puja");
     PREP() + `<div class="pair"><div>${verse("hṛdambhoje kṛṣṇaḥ sajalajaladaśyāmalatanuḥ sarojākṣaḥ sragvī mukuṭakaṭakādyābharaṇavān | śaradrākānāthapratimavadanaḥ śrīmuralikāṃ vahan dhyeyo gopīgaṇaparivṛtaḥ kuṅkumacitaḥ || 1 ||",
       "In the lotus of the heart meditate on Krishna — dark as a rain-filled cloud, lotus-eyed, garlanded, wearing crown and bracelets, his face like the full moon of autumn, holding the flute, surrounded by the gopis, marked with kumkum.", "", "Bhagavan Manasa Puja · verse 1")}
       <p class="muted small">The full text: <a href="https://sanskritdocuments.org/doc_z_misc_shankara/bhagavanmAnasapUjA.html" target="_blank" rel="noopener">sanskritdocuments.org</a>.</p></div>
-      <div class="recs" style="grid-template-columns:1fr">${r("_Am2_lF5dpc","Shri Bhagwanmansa Puja","Pandit Jasraj","18:00")}${r("6xsSDxf1oY4","Shri Krishna Manas Puja Stotram","Amrita Chaturvedi","6:40")}</div></div>`, "manasa") +
+      <div class="recs" style="grid-template-columns:1fr">${BHAGAVAN_MANASA.map(rec).join("")}</div></div>`, "manasa") +
   sec("The other Manasa Pujas", "Shiva Manasa Puja is Adi Shankaracharya's. The Devi Manasa Puja you know is from Uma Sahasram, by Kavyakantha Ganapati Muni.",
     `<div class="recs">${r("Ysuyboc0fnw","Shiva Manasa Puja","Uma Mohan")}${r("_uJkYMlxCxU","Shiva Manasa Pooja","Sooryagayathri","5:25")}${r("zukqadAe9N8","Shiv Manas Stotra","Madhvi Madhukar Jha","4:21")}${r("kC2vqV9wt2g","Shiv Manas Puja","Pujya Rameshbhai Oza","5:37")}${r("SD-PaDDTnm4","Manasa Puja — Uma Sahasram","Harini Rao")}</div>`, "others") +
   sec("What a Shaligram is", "", `<p class="callout" style="margin-bottom:var(--s5)">A Shaligram needs no prana-pratishtha. It is worshipped as Vishnu Himself.</p>
@@ -831,7 +863,7 @@ V.shaligram = () => { setTitle("Shaligram Puja");
     <li>Keep Him on a cloth, a plate or a small throne — never on the bare floor — and rest Him on a Tulsi leaf.</li>
     <li>Tulsi is essential. Vishnu puja without Tulsi is held to be incomplete.</li></ol>`, "what") +
   sec("Daily puja, step by step", "Shodashopachara in a form a householder can keep every day — fifteen to thirty minutes.",
-    BEFORE + `<ol class="steps">${STEPS.map(([h, p]) => `<li><span><b>${h}.</b> ${linkify(p)}</span></li>`).join("")}</ol>`, "steps") +
+    BEFORE + `<p><a class="dl" href="${PUJA_PDF}" download><b>Download — Dainik Shaligram Puja</b> <span class="muted">(PDF, one page: the daily puja with the Nakshatramala Stotram, a short sankalpa, and what to do when rushed or travelling)</span></a></p>`  + `<ol class="steps">${STEPS.map(([h, p]) => `<li><span><b>${h}.</b> ${linkify(p)}</span></li>`).join("")}</ol>`, "steps") +
   sec("Where traditions differ", "Follow the custom of your family or your guru.",
     `<details class="fast" open><summary>Points on which the sources disagree</summary><dl>${DIFFER.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("")}</dl></details>`, "differ") +
   sec("Special days", "", `<ol class="steps"><li><span><b>Ekadashi</b> — panchamrita abhisheka and fasting.</span></li><li><span><b>The month of Kartika</b> — a lamp before the Shaligram every evening.</span></li><li><span><b>Tulsi–Shaligram Vivah</b> — on Kartika Shukla Ekadashi or Dwadashi, Tulsi is married to the Shaligram.</span></li></ol>`, "days") +
