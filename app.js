@@ -126,7 +126,7 @@ function mandala(size=360, mini=false){
 
 /* ================================================= VIEWS */
 const V = {};
-const NAV = [["navagraha","Grahas"],["rashis","Rashis"],["nakshatras","Nakshatras"],null,["badhaka","Badhaka"],["maraka","Maraka"],["sadesati","Sade Sati"],["rahukaal","Rahu Kaal"],["special","Special"],["mantras","Mantras"],["vaastu","Vaastu"],["ishta","Ishta Devata"],["jukebox","Jukebox"]];
+const NAV = [["navagraha","Grahas"],["rashis","Rashis"],["nakshatras","Nakshatras"],null,["badhaka","Badhaka"],["maraka","Maraka"],["sadesati","Sade Sati"],["rahukaal","Rahu Kaal"],["special","Special"],["mantras","Mantras"],["vaastu","Vaastu"],["ishta","Ishta Devata"],["shaligram","Shaligram"],["jukebox","Jukebox"]];
 const CONTENTS = [
  ["navagraha","The Navagrahas","Living a life as per the nine grahas — the Navagraha Stotram, Navagraha Suktam, Navagraha Homa, Surya Namaskar and meditation, with a page for each graha."],
  ["rashis","Rashis","The twelve signs — element, quality, lord and tree."],
@@ -139,7 +139,8 @@ const CONTENTS = [
  ["mantras","Mantras","Prasiddha mantras for the 6th, 8th and 12th houses, and the mantras for the day, from waking to sleep."],
  ["vaastu","Vaastu remedies and Kaal Chakra prayers","The eight directions — their Dikpalas, the graha of each direction in Vaastu and in the Kaal Chakra, the Vedic chant for each Dikpala, and the Varaha Kavacham for all directions, above and below."],
  ["jukebox","Jukebox","Every stotram and devotional song on the site in one place — choose by graha, or let it pick one for you."],
- ["ishta","Ishta Devata","The deity you first run to in trouble — how it is decided, and the devata for each graha or combination, with its stotram."]];
+ ["ishta","Ishta Devata","The deity you first run to in trouble — how it is decided, and the devata for each graha or combination, with its stotram."],
+ ["shaligram","Shaligram Puja","Worshipping Vishnu as the Shaligram at home, step by step — beginning with the Bhagavan Manasa Puja, with sources."]];
 
 V.home = () => {
   setTitle("");
@@ -796,6 +797,60 @@ V.ishta = () => { setTitle("Ishta Devata");
     <p style="max-width:var(--measure);margin-top:var(--s5)">All of these are taken into consideration together. From them one comes to conclude what a person's Ishta Devata is, or should be.</p>`, "how") +
   sec("The devata for each graha or combination", "Special considerations for each devata, by the grahas involved — with a stotram for each devata.", PREP() + `<div class="table"><table class="cards ishta"><thead><tr><th>Graha or combination</th><th>Devata</th><th>Stotram</th></tr></thead><tbody>
     ${ISHTA.map(r => `<tr><td>${combo(r)}</td><td data-l="Devata"><b>${esc(r[2])}</b>${r[3] ? `<p class="muted small" style="margin:var(--s1) 0 0">${esc(r[3])}</p>` : ""}</td><td data-l="Stotram" style="min-width:250px">${r[4]}</td></tr>`).join("")}</tbody></table></div>`, "devata");
+};
+
+/* ---------------- Shaligram Puja ---------------- */
+V.shaligram = () => { setTitle("Shaligram Puja");
+  const r = (yt, t, by, dur) => rec({yt, t, by, dur});
+  const src = (t, note, url) => `<li>${url ? `<a href="${url}" target="_blank" rel="noopener">${t}</a>` : `<b>${t}</b>`}${note ? ` <span class="muted">— ${note}</span>` : ""}</li>`;
+  const STEPS = [
+   ["Prepare", "Bathe and wear clean clothes. Sit facing east or north. Do Āchamana (sipping water three times with the names of Vishnu) and a short Sankalpa — your intention for the puja."],
+   ["Invite Him in the mind", "Recite the Bhagavan Manasa Puja, or simply picture Sri Hari seated in the lotus of your heart. The inner worship comes first; the outer worship follows it."],
+   ["Abhisheka", "Pour clean water over the Shaligram while chanting ‘Om Namo Nārāyaṇāya’ or the Purusha Sukta. On Ekadashi, Purnima or your birth nakshatra, bathe Him in panchamrita — milk, curd, ghee, honey and sugar — and rinse with clean water after."],
+   ["Dry and adorn", "Wipe gently with a soft cloth and apply chandan (sandalwood paste)."],
+   ["Tulsi and flowers", "Offer Tulsi leaves — the one offering Vishnu puja cannot do without — and flowers. Yellow flowers and lotus are favoured."],
+   ["Dhupa and deepa", "Offer incense and a ghee lamp."],
+   ["Naivedya", "Offer sattvic vegetarian food, without onion or garlic, with a Tulsi leaf placed on it."],
+   ["Ārati and japa", "Do ārati, then japa of ‘Om Namo Bhagavate Vāsudevāya’ (twelve syllables) or ‘Om Namo Nārāyaṇāya’ (eight syllables). Add the Vishnu Sahasranama when there is time."],
+   ["Charanāmṛta", "Take the water of the abhisheka as charanāmṛta. The Puranas praise it as among the most purifying of all waters."]];
+  const DIFFER = [
+   ["How many to keep", "Folk rules vary; some say not to keep exactly two. There is no one scriptural rule — follow your family or guru."],
+   ["Akshata (raw rice)", "Many traditions do not offer akshata to Vishnu or the Shaligram."],
+   ["Who may worship", "Some orthodox Smarta lineages restrict who may touch the Shaligram. Gaudiya and Sri Vaishnava traditions, and most teachers today, welcome any sincere devotee."],
+   ["Tulsi leaves", "Pluck them the day before — not on Ekadashi or Dwadashi, and never after sunset."]];
+  return pagehead("Vishnu Puja","Shaligram Puja","The Shaligram is Vishnu Himself, self-manifest in a stone from the Gandaki river. How it is worshipped at home, day by day — and the Manasa Pujas of Adi Shankaracharya to begin with.") +
+  sec("Begin in the mind — Bhagavan Manasa Puja", "The Vishnu equivalent of the Shiva Manasa Puja: Krishna invited into the lotus of the heart and worshipped there, offering by offering. It is attributed to Adi Shankaracharya, though not every collection of his works includes it.",
+    PREP() + `<div class="pair"><div>${verse("hṛdambhoje kṛṣṇaḥ sajalajaladaśyāmalatanuḥ sarojākṣaḥ sragvī mukuṭakaṭakādyābharaṇavān | śaradrākānāthapratimavadanaḥ śrīmuralikāṃ vahan dhyeyo gopīgaṇaparivṛtaḥ kuṅkumacitaḥ || 1 ||",
+      "In the lotus of the heart meditate on Krishna — dark as a rain-filled cloud, lotus-eyed, garlanded, wearing crown and bracelets, his face like the full moon of autumn, holding the flute, surrounded by the gopis, marked with kumkum.", "", "Bhagavan Manasa Puja · verse 1")}
+      <p class="muted small">The full text: <a href="https://sanskritdocuments.org/doc_z_misc_shankara/bhagavanmAnasapUjA.html" target="_blank" rel="noopener">sanskritdocuments.org</a>.</p></div>
+      <div class="recs" style="grid-template-columns:1fr">${r("_Am2_lF5dpc","Shri Bhagwanmansa Puja","Pandit Jasraj","18:00")}${r("6xsSDxf1oY4","Shri Krishna Manas Puja Stotram","Amrita Chaturvedi","6:40")}</div></div>`, "manasa") +
+  sec("The other Manasa Pujas", "Shiva Manasa Puja is Adi Shankaracharya's. The Devi Manasa Puja you know is from Uma Sahasram, by Kavyakantha Ganapati Muni.",
+    `<div class="recs">${r("Ysuyboc0fnw","Shiva Manasa Puja","Uma Mohan")}${r("_uJkYMlxCxU","Shiva Manasa Pooja","Sooryagayathri","5:25")}${r("zukqadAe9N8","Shiv Manas Stotra","Madhvi Madhukar Jha","4:21")}${r("kC2vqV9wt2g","Shiv Manas Puja","Pujya Rameshbhai Oza","5:37")}${r("SD-PaDDTnm4","Manasa Puja — Uma Sahasram","Harini Rao")}</div>`, "others") +
+  sec("What a Shaligram is", "", `<p class="callout" style="margin-bottom:var(--s5)">A Shaligram needs no prana-pratishtha. It is worshipped as Vishnu Himself.</p>
+    <ol class="steps"><li>Once daily worship begins, do not let it stop. A short puja every day is better than a long one now and then.</li>
+    <li>Keep Him on a cloth, a plate or a small throne — never on the bare floor — and rest Him on a Tulsi leaf.</li>
+    <li>Tulsi is essential. Vishnu puja without Tulsi is held to be incomplete.</li></ol>`, "what") +
+  sec("Daily puja, step by step", "Shodashopachara in a form a householder can keep every day — fifteen to thirty minutes.",
+    BEFORE + `<ol class="steps">${STEPS.map(([h, p]) => `<li><span><b>${h}.</b> ${linkify(p)}</span></li>`).join("")}</ol>`, "steps") +
+  sec("Where traditions differ", "Follow the custom of your family or your guru.",
+    `<details class="fast" open><summary>Points on which the sources disagree</summary><dl>${DIFFER.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("")}</dl></details>`, "differ") +
+  sec("Special days", "", `<ol class="steps"><li><span><b>Ekadashi</b> — panchamrita abhisheka and fasting.</span></li><li><span><b>The month of Kartika</b> — a lamp before the Shaligram every evening.</span></li><li><span><b>Tulsi–Shaligram Vivah</b> — on Kartika Shukla Ekadashi or Dwadashi, Tulsi is married to the Shaligram.</span></li></ol>`, "days") +
+  sec("What Jyotish says", "", `<p style="max-width:var(--measure)">No well-known Jyotishi — classical or modern, B. V. Raman included — has set down a step-by-step Shaligram puja that could be found. The classical texts, Brihat Parashara Hora Shastra among them, prescribe worship of Vishnu and his avatars as remedies for the grahas, and leave the method of worship to the Agamas. Sanjay Rath's <i>Vedic Remedies in Astrology</i> gathers remedies from the sacred literature, but whether it covers the Shaligram could not be confirmed.</p>
+    <p style="max-width:var(--measure)">The usual way to bring the chart in: choose the day — Wednesday, Thursday or Ekadashi — and the mantra, by the graha that needs help. The steps of the puja stay the same.</p>`, "jyotish") +
+  sec("Sources", "The steps on this page follow these texts. The Puranas and the Hari Bhakti Vilasa are the authorities; the web pages are practical guides.",
+    `<ul class="srcs">
+      ${src("Hari Bhakti Vilāsa", "Gopala Bhatta Goswami. Chapter 5 deals at length with the Shaligram — the fullest single source.")}
+      ${src("Padma Purana and Skanda Purana", "the Shaligram Māhātmya sections.")}
+      ${src("Brahmavaivarta Purana", "the story of Tulsi and the Shaligram.")}
+      ${src("Nitya Grantha of Sri Ramanuja", "the basis of Sri Vaishnava Tiruvārādhanam, daily worship at home.")}
+      ${src("Nitya Karma Puja Prakash", "Gita Press, Gorakhpur. A practical Hindi manual of shodashopachara puja.")}
+      ${src("Bhagavan Manasa Puja — full text", "sanskritdocuments.org", "https://sanskritdocuments.org/doc_z_misc_shankara/bhagavanmAnasapUjA.html")}
+      ${src("Sri Krishna Manasa Puja", "Hindupedia, with translation and a note on its attribution", "https://hindupedia.com/en/Sri_Krishna_manasa_puja")}
+      ${src("Saligram", "Wikipedia", "https://en.wikipedia.org/wiki/Saligram")}
+      ${src("Vedic Remedies in Astrology", "Sanjay Rath, Sagar Publications", "https://www.exoticindia.com/book/details/vedic-remedies-in-astrology-idj596")}
+      ${src("Shaligram Pooja Vidhi — a beginner's guide", "Nepa Rudraksha", "https://nepalirudraksha.com/blogs/blog/the-ultimate-beginners-guide-to-worshipping-shaligram-shaligram-pooja-vidhi-by-nepa-rudraksha")}
+      ${src("How to worship the Shaligram stone", "Hindu Blog", "https://www.hindu-blog.com/2024/11/how-to-worship-shaligram-stone-in.html")}
+    </ul>`, "sources");
 };
 
 /* ---------------- router ---------------- */
