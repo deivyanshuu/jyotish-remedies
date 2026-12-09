@@ -508,7 +508,7 @@ V.special = () => { setTitle("Special remedies");
       return `<tr><td>${lord(g.id)}</td><td data-l="Tree or plant">${esc(g.samidh)}</td><td data-l="River">${rv.join("<br>")}</td></tr>`; }).join("")}</tbody></table></div>`, "lupta") +
   sec("Gandanta", "A graha in Gandanta, running its Mahadasha.", `<div class="pair" id="shaligram-puja"><div><p class="callout">Get a Shaligram from Nepal and worship it every day. The remedy is to do Shaligram puja — every day.</p>
       <p class="muted" style="margin-top:var(--s3)">The Shaligram is Vishnu himself in stone, from the Gandaki river.</p>
-      <p style="margin-top:var(--s4)">Sit before Shaligramji with the panchapatra, offer water and Tulsi, chant a stotram, and end by offering everything to Narayana. Even on a busy day, do a little; while travelling, do it in the mind.</p>
+      <p style="margin-top:var(--s4)">Sit before Shaligramji with the panchapatra, offer water and Tulsi, recite or listen to the Bhagavan Manasa Puja of Narayana, and end by offering everything to Narayana. Even on a busy day, do a little; while travelling, do it in the mind.</p>
       <p><a class="dl" href="${PUJA_PDF}" download><b>Download the instructions — Dainik Shaligram Puja</b> <span class="muted">(PDF, one page)</span></a></p>
       <h3 style="margin:var(--s5) 0 var(--s2)">Begin in the mind — Bhagavan Manasa Puja</h3>
       <p>Before the outer puja, or in its place while travelling, worship Sri Krishna in the mind, offering by offering. The full text: <a href="https://sanskritdocuments.org/doc_z_misc_shankara/bhagavanmAnasapUjA.html" target="_blank" rel="noopener">sanskritdocuments.org</a>.</p></div>
