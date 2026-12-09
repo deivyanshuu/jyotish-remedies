@@ -509,12 +509,8 @@ V.special = () => { setTitle("Special remedies");
   sec("Gandanta", "A graha in Gandanta, running its Mahadasha.", `<div class="pair" id="shaligram-puja"><div><p class="callout">Get a Shaligram from Nepal and worship it every day. The remedy is to do Shaligram puja — every day.</p>
       <p class="muted" style="margin-top:var(--s3)">The Shaligram is Vishnu himself in stone, from the Gandaki river.</p>
       <p style="margin-top:var(--s4)">Sit before Shaligramji with the panchapatra, offer water and Tulsi, listen to or chant the Shiva Panchakshara Nakshatramala Stotram, and end by offering everything to Narayana. Even on a busy day, do a little; while travelling, do it in the mind.</p>
-      <p><a class="dl" href="${PUJA_PDF}" download><b>Download the instructions — Dainik Shaligram Puja</b> <span class="muted">(PDF, one page)</span></a></p>
-      <p class="muted small">The PDF has every step and mantra, a short sankalpa, the rush and travel versions, and links to the stotram: the longer recording, about 15 minutes, and the shorter one, about 5 minutes.</p>
-      <h3 style="margin:var(--s5) 0 var(--s2)">Begin in the mind — Bhagavan Manasa Puja</h3>
-      <p>Before the outer puja, or in its place while travelling, worship Sri Krishna in the mind, offering by offering. Two recordings: the longer one, about 18 minutes, and the shorter one, about 7 minutes. The full text: <a href="https://sanskritdocuments.org/doc_z_misc_shankara/bhagavanmAnasapUjA.html" target="_blank" rel="noopener">sanskritdocuments.org</a>.</p>
-      <p class="muted small">For every verse of the Shiva Panchakshara Nakshatramala Stotram and its meaning, see the <a href="#nakshatras/nakshatramala">Nakshatras</a> page.</p></div>
-      <div class="recs" style="grid-template-columns:1fr;align-content:start"><p class="label">Nakshatramala Stotram</p>${NAKMALA.map(rec).join("")}<p class="label" style="margin-top:var(--s4)">Bhagavan Manasa Puja</p>${BHAGAVAN_MANASA.map(rec).join("")}</div></div>`, "gandanta") +
+      <p><a class="dl" href="${PUJA_PDF}" download><b>Download the instructions — Dainik Shaligram Puja</b> <span class="muted">(PDF, one page)</span></a></p></div>
+      <div class="recs" style="grid-template-columns:1fr;align-content:start">${NAKMALA.map(rec).join("")}</div></div>`, "gandanta") +
   sec("Sarpa dosha", "", `<div class="pair"><div><p>A small Shivalinga of silver — about half the size of your thumb — with a snake's hood over it.</p><p>Every day, pour water mixed with milk over it, and chant Om Namah Shivaya 108 times.</p></div><div>${BEFORE}${verse("Om Namaḥ Śivāya","Om, salutations to Shiva.","","The mantra")}</div></div>
     <p style="margin-top:var(--s5)">A Sarpa Suktam Homa also helps.</p><div class="recs">${rec({yt:"zPGZ3SkC8nY", title:"Sarpa Suktam Homa", by:"Vaidic Dharma Sansthan · VDS"})}</div>`, "sarpa") +
   sec("Sleep and anxiety", "Listening remedies for difficulty in sleeping, and for anxiety.", `<div class="pair">
